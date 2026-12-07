@@ -2,7 +2,7 @@
 import '@fontsource/eb-garamond/latin-500.css';
 import '@fontsource/eb-garamond/latin-500-italic.css';
 import '../styles/site.css';
-import { startseite, vereinsseite } from '../lib/wege';
+import { impressum, startseite, vereinsseite } from '../lib/wege';
 
 interface Props { titel: string; beschreibung: string; }
 const { titel, beschreibung } = Astro.props;
@@ -38,7 +38,7 @@ const verein = Astro.url.pathname === vereinsseite;
         <span class="footer-name">Akademien für Alle e.V.</span>
         <nav aria-label="Fußnavigation">
           <a href="mailto:verein@akademie-fuer-alle.de">Kontakt</a>
-          <a href="https://akademie-fuer-alle.de/2027/about/impressum">Impressum</a>
+          <a href={impressum} aria-current={Astro.url.pathname === impressum ? 'page' : undefined}>Impressum</a>
         </nav>
       </div>
     </footer>

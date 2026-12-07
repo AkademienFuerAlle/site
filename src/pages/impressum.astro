@@ -1,0 +1,33 @@
+---
+import Seite from '../components/Seite.astro';
+import { impressum } from '../lib/wege';
+---
+<Seite titel="Impressum – Akademien für Alle e.V." beschreibung="Anschrift, Vertretung und Registereintrag des Vereins Akademien für Alle e.V.">
+  <article class="container section">
+    <h1>Impressum</h1>
+    <section aria-labelledby="angaben-gem-5-ddg">
+      <h2 id="angaben-gem-5-ddg">Angaben gemäß § 5 DDG</h2>
+      <dl>
+        <dt>Betreiber der Webseite:</dt>
+        <dd><img src={impressum + 'anschrift.svg'} alt="Anschrift und Kontaktdaten von Akademien für Alle e.V." /></dd>
+        <dt>Vertreten durch:</dt>
+        <dd><img src={impressum + 'vorstand.svg'} alt="Namen der vertretungsberechtigten Vorstandsmitglieder" /></dd>
+        <dt>Registereintrag:</dt>
+        <dd>Registergericht: Amtsgericht Fürth<br />Registernummer: VR 201767</dd>
+      </dl>
+    </section>
+    <section aria-labelledby="verbraucherstreitbeilegung-universalschlichtungsstelle">
+      <h2 id="verbraucherstreitbeilegung-universalschlichtungsstelle">Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
+      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    </section>
+  </article>
+</Seite>
+
+<style>
+  section { margin-top: 2.5rem; }
+  h2 { font-size: clamp(2rem, 3.5vw, 3rem); overflow-wrap: anywhere; hyphens: auto; }
+  dt { font-weight: 650; }
+  dd { margin: .4rem 0 1.5rem; }
+  img { display: block; max-width: 100%; height: auto; }
+  p { max-width: 65ch; }
+</style>
