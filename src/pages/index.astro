@@ -1,0 +1,62 @@
+---
+import Seite from '../components/Seite.astro';
+import Druckmotiv from '../components/Druckmotiv.astro';
+import { kalender, zeitraum } from '../lib/kalender';
+import { vereinsseite } from '../lib/wege';
+
+const { termine, formate } = await kalender();
+---
+<Seite titel="Akademien für Alle e.V. – Akademien und Termine" beschreibung="Entdecke die kommenden Akademien verschiedener Veranstalter und lerne den Verein Akademien für Alle e.V. kennen.">
+  <div class="container">
+    <section class="hero" aria-labelledby="titel">
+      <div class="hero-copy">
+        <h1 id="titel">Voneinander<br /><em>lernen.</em></h1>
+        <p>Wir schaffen den Rahmen für Akademien, bei denen Menschen zusammenkommen, Neues ausprobieren und das Programm mitgestalten.</p>
+        <a class="inline-link" href={vereinsseite}>Lerne den Verein kennen <span aria-hidden="true">↗</span></a>
+      </div>
+      <Druckmotiv />
+    </section>
+    <section id="termine" class="section" aria-labelledby="termintitel">
+      <h2 id="termintitel">Kommende Termine</h2>
+      <p class="kalender-intro">Hier findest du Akademien unseres Vereins und anderer Veranstalter.</p>
+      {termine.length ? (
+        <ul class="termine">
+          {termine.map(({ termin, akademie }) => (
+            <li>
+              <a class="termin" href={`#${akademie.id}`}>
+                <span class="zeit">{zeitraum(termin)}</span>
+                <span class="termin-name">{akademie.data.name}<small>{termin.veranstalter}</small></span>
+                <span class="ort">{termin.ort}</span>
+                <span class="pfeil" aria-hidden="true">↓</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : <p>Zurzeit sind keine kommenden Termine bestätigt.</p>}
+    </section>
+    <section id="akademien" class="section directory" aria-labelledby="akademietitel">
+      <h2 id="akademietitel">Alle Akademien</h2>
+      <div class="formate">
+        {formate.map(({ akademie: { id, data }, geplant, verschoben }) => (
+          <article id={id} class="format">
+            <h3>{data.name}</h3>
+            <p>{data.beschreibung}</p>
+            <p class="audience">{data.zielgruppe}</p>
+            {geplant.map(({ termin }) => (
+              <div class="edition">
+                <strong>{zeitraum(termin)}</strong>
+                <span>{termin.ort}</span>
+                <small>Veranstalter · {termin.veranstalter}</small>
+                {termin.hinweis && <p>{termin.hinweis}</p>}
+                {termin.website && <a class="inline-link" href={termin.website}>Zum Akademieportal <span aria-hidden="true">↗</span></a>}
+              </div>
+            ))}
+            {verschoben.map(e => <div class="edition"><strong>{e.hinweis}</strong><small>Veranstalter · {e.veranstalter}</small></div>)}
+            {!geplant.length && !verschoben.length && <div class="edition"><strong>Der nächste Termin steht noch nicht fest.</strong><small>Veranstalter · {data.veranstalter}</small></div>}
+            {data.website && !geplant.some(({ termin }) => termin.website) && <a class="inline-link" href={data.website}>Zum Akademieportal <span aria-hidden="true">↗</span></a>}
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</Seite>

@@ -1,0 +1,46 @@
+---
+import '@fontsource/eb-garamond/latin-500.css';
+import '@fontsource/eb-garamond/latin-500-italic.css';
+import '../styles/site.css';
+import { startseite, vereinsseite } from '../lib/wege';
+
+interface Props { titel: string; beschreibung: string; }
+const { titel, beschreibung } = Astro.props;
+const verein = Astro.url.pathname === vereinsseite;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf7ef" />
+    <meta name="description" content={beschreibung} />
+    <title>{titel}</title>
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+    <header class="masthead">
+      <div class="bar container">
+        <a class="wordmark" href={startseite} aria-label="Akademien für Alle e.V. – Startseite">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Akademien <em>für Alle</em> e.V.</span>
+        </a>
+        <nav aria-label="Hauptnavigation">
+          <a href={`${startseite}#termine`}>Termine</a>
+          <a href={`${startseite}#akademien`}>Alle Akademien</a>
+          <a href={vereinsseite} aria-current={verein ? 'page' : undefined}>Über den Verein</a>
+        </nav>
+      </div>
+    </header>
+    <main id="inhalt"><slot /></main>
+    <footer>
+      <div class="container bar">
+        <span class="footer-name">Akademien für Alle e.V.</span>
+        <nav aria-label="Fußnavigation">
+          <a href="mailto:verein@akademie-fuer-alle.de">Kontakt</a>
+          <a href="https://akademie-fuer-alle.de/2027/about/impressum">Impressum</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

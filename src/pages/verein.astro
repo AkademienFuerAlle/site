@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Seite from '../components/Seite.astro';
+import Druckmotiv from '../components/Druckmotiv.astro';
+import { startseite } from '../lib/wege';
+
+const eigeneFormate = (await getCollection('akademien', a => a.data.veranstalter === 'Akademien für Alle e.V.'))
+  .sort((a, b) => a.data.name.localeCompare(b.data.name, 'de'));
+---
+<Seite titel="Über den Verein – Akademien für Alle e.V." beschreibung="Wie der ehrenamtliche Verein Akademien möglich macht und welche Unterstützung Organisationsteams bekommen.">
+  <div class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Über den <em>Verein.</em></h1>
+        <p>Wir sind Akademien für Alle e.V. Uns verbindet die Erfahrung, wie viel in einer Woche passieren kann, wenn Menschen ihre Neugier und ihre Ideen miteinander teilen.</p>
+      </div>
+      <Druckmotiv />
+    </section>
+    <div class="verein-text">
+      <section>
+        <h2>Was eine Akademie ausmacht</h2>
+        <div><p>Am Vormittag zeigt dir jemand etwas aus einem Fach, mit dem du bisher kaum zu tun hattest. Am Nachmittag ergibt sich beim Spazierengehen ein Gespräch, für das im Alltag selten Zeit bleibt. Am Abend ist Platz für einen Vortrag, ein Spiel oder einfach Ruhe.</p>
+        <p>Solche Begegnungen kennen wir von Alumni- und Sommerakademien. Wir wollen sie mehr Menschen zugänglich machen. Dafür braucht es einen vertrauensvollen Raum, in dem wir einander zuhören, unterschiedliche Perspektiven willkommen heißen und auch mal albern sein dürfen. Diesen Raum gestalten alle mit, die dabei sind.</p></div>
+      </section>
+      <section>
+        <h2>Wie wir Orgateams unterstützen</h2>
+        <div><p>Bei den Akademien in unserer Trägerschaft übernimmt der Verein die rechtliche Verantwortung, kümmert sich um Versicherung und Zahlungsabwicklung und unterstützt die Finanzplanung. So kann das Orgateam seine Energie ins Programm und in die Menschen vor Ort stecken.</p>
+        <p>Jedes Team hat eine erfahrene Person als Pat:in an seiner Seite. Wer zum ersten Mal eine Akademie organisiert, kann Fragen stellen und auf die Erfahrungen früherer Teams zurückgreifen. Über Inhalt und Atmosphäre entscheidet das jeweilige Orgateam gemeinsam mit den Teilnehmenden.</p>
+        <p>Zu unseren Akademien gehören</p>
+        <ul class="eigene-formate">
+          {eigeneFormate.map(a => <li><a href={`${startseite}#${a.id}`}>{a.data.name}</a></li>)}
+        </ul></div>
+      </section>
+      <section>
+        <h2>Wer mitmachen kann</h2>
+        <div><p>Unser Verein lebt von ehrenamtlichem Engagement und steht allen offen, die sich einbringen möchten. Für die einzelnen Akademien findest du die Zielgruppe direkt beim jeweiligen Format.</p><a class="inline-link" href={`${startseite}#akademien`}>Zu den Akademien <span aria-hidden="true">→</span></a></div>
+      </section>
+    </div>
+  </div>
+</Seite>
