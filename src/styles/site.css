@@ -99,3 +99,18 @@ footer .bar { min-height: 6rem; }
   .section { padding-block: 1.85rem; }
   footer .bar { flex-wrap: wrap; gap: 1rem; padding-block: 1.5rem; }
 }
+.themenkreise, .werte { list-style: none; padding: 0; margin: 0 0 1.4rem; border-top: 1px solid var(--line); }
+.themenkreise li, .werte li { display: grid; grid-template-columns: 13rem 1fr; gap: 1.2rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.themenkreise strong, .werte strong { font: 500 1.2rem/1.25 var(--serif); letter-spacing: -.02em; }
+.themenkreise span, .werte span { color: var(--muted); font-size: .95rem; }
+.verein-text section { scroll-margin-top: 1.25rem; }
+.mitmachen-teaser { border-top: 2px solid var(--ink); }
+.wege { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; }
+.wege a { display: block; padding: 1.2rem 0 .4rem; border-top: 3px solid var(--accent); text-decoration: none; }
+.wege strong { display: block; font: 500 clamp(1.6rem, 2.6vw, 2.2rem)/1.1 var(--serif); letter-spacing: -.035em; }
+.wege span { display: block; margin-top: .6rem; color: var(--muted); max-width: 34ch; }
+.wege a:hover strong { color: var(--accent); }
+@media (max-width: 730px) {
+  .wege { grid-template-columns: 1fr; gap: 1.2rem; }
+  .themenkreise li, .werte li { grid-template-columns: 1fr; gap: .2rem; }
+}

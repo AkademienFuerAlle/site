@@ -2,7 +2,16 @@
 import { getCollection } from 'astro:content';
 import Seite from '../components/Seite.astro';
 import Druckmotiv from '../components/Druckmotiv.astro';
-import { startseite } from '../lib/wege';
+import { mitmachen, startseite } from '../lib/wege';
+
+const werte = [
+  ['Ein geschützter Raum', 'Wir schaffen einen Rahmen, in dem Vertrauen, Ehrlichkeit und auch Verletzlichkeit Platz haben.'],
+  ['Viele Perspektiven', 'Wir lernen Menschen mit anderen Hintergründen kennen und begegnen ihren Sichtweisen mit Wertschätzung.'],
+  ['Den Horizont erweitern', 'Wir lassen uns inspirieren und probieren Neues aus.'],
+  ['Verbindung', 'Wir lernen einander wirklich kennen und bleiben oft über die Woche hinaus in Kontakt.'],
+  ['Spaß', 'Albernheit und kleine Abenteuer gehören dazu.'],
+  ['Raus aus dem Alltag', 'Eine Akademie bietet Momente der Ruhe und Momente voller Energie.'],
+];
 
 const eigeneFormate = (await getCollection('akademien', a => a.data.veranstalter === 'Akademien für Alle e.V.'))
   .sort((a, b) => a.data.name.localeCompare(b.data.name, 'de'));
@@ -23,17 +32,31 @@ const eigeneFormate = (await getCollection('akademien', a => a.data.veranstalter
         <p>Solche Begegnungen kennen wir von Alumni- und Sommerakademien. Wir wollen sie mehr Menschen zugänglich machen. Dafür braucht es einen vertrauensvollen Raum, in dem wir einander zuhören, unterschiedliche Perspektiven willkommen heißen und auch mal albern sein dürfen. Diesen Raum gestalten alle mit, die dabei sind.</p></div>
       </section>
       <section>
+        <h2>Wofür wir stehen</h2>
+        <div>
+          <ul class="werte">
+            {werte.map(([name, text]) => <li><strong>{name}</strong><span>{text}</span></li>)}
+          </ul>
+          <p>Unser Umgang miteinander ist respektvoll, direkt und wohlwollend. Wer Verantwortung übernimmt, bekommt Vertrauen. Wer Fehler macht, bekommt Raum, daraus zu lernen.</p>
+        </div>
+      </section>
+      <section>
         <h2>Wie wir Orgateams unterstützen</h2>
-        <div><p>Bei den Akademien in unserer Trägerschaft übernimmt der Verein die rechtliche Verantwortung, kümmert sich um Versicherung und Zahlungsabwicklung und unterstützt die Finanzplanung. So kann das Orgateam seine Energie ins Programm und in die Menschen vor Ort stecken.</p>
-        <p>Jedes Team hat eine erfahrene Person als Pat:in an seiner Seite. Wer zum ersten Mal eine Akademie organisiert, kann Fragen stellen und auf die Erfahrungen früherer Teams zurückgreifen. Über Inhalt und Atmosphäre entscheidet das jeweilige Orgateam gemeinsam mit den Teilnehmenden.</p>
+        <div><p>Bei den Akademien in unserer Trägerschaft übernimmt der Verein die rechtliche Verantwortung, kümmert sich um Versicherung und Zahlungsabwicklung und unterstützt die Finanzplanung. Orgateams bekommen außerdem ein Anmeldeportal, Dateiablage, E-Mail-Adressen und Videokonferenzen. So kann das Orgateam seine Energie ins Programm und in die Menschen vor Ort stecken.</p>
+        <p>Jedes Team hat eine erfahrene Person als Pat:in an seiner Seite. Wer zum ersten Mal eine Akademie organisiert, kann Fragen stellen und auf die Erfahrungen früherer Teams zurückgreifen. Was ein Team lernt, halten wir fest, damit das nächste nicht von vorn anfangen muss. Über Inhalt und Atmosphäre entscheidet das jeweilige Orgateam gemeinsam mit den Teilnehmenden.</p>
         <p>Zu unseren Akademien gehören</p>
         <ul class="eigene-formate">
           {eigeneFormate.map(a => <li><a href={`${startseite}#${a.id}`}>{a.data.name}</a></li>)}
         </ul></div>
       </section>
       <section>
+        <h2>Woher wir kommen</h2>
+        <div><p>Viele von uns haben Akademien zuerst als Teilnehmende erlebt, etwa bei Sommer- und Alumniakademien der Studienstiftung. Wer solche Wochen organisiert, steckt aber viel Kraft in Verträge, Versicherungen und Geld. Dieser Aufwand bleibt bei jeder Akademie gleich, und jedes Team fängt damit von vorn an.</p>
+        <p>Deshalb haben wir im Februar 2026 Akademien für Alle e.V. gegründet. Seit April 2026 steht der Verein im Vereinsregister, seit Juli 2026 ist er als gemeinnützig anerkannt. Die erste Akademie in unserer Trägerschaft war die Akademie für Alle im August 2026.</p></div>
+      </section>
+      <section>
         <h2>Wer mitmachen kann</h2>
-        <div><p>Unser Verein lebt von ehrenamtlichem Engagement und steht allen offen, die sich einbringen möchten. Für die einzelnen Akademien findest du die Zielgruppe direkt beim jeweiligen Format.</p><a class="inline-link" href={`${startseite}#akademien`}>Zu den Akademien <span aria-hidden="true">→</span></a></div>
+        <div><p>Unser Verein lebt von ehrenamtlichem Engagement und steht allen offen, die sich einbringen möchten. Du kannst in einem Themenkreis mitarbeiten, eine eigene Akademie organisieren oder Mitglied werden. Für die einzelnen Akademien findest du die Zielgruppe direkt beim jeweiligen Format.</p><a class="inline-link" href={mitmachen}>So machst du mit <span aria-hidden="true">→</span></a></div>
       </section>
     </div>
   </div>
