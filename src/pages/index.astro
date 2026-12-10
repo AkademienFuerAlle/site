@@ -2,7 +2,7 @@
 import Seite from '../components/Seite.astro';
 import Druckmotiv from '../components/Druckmotiv.astro';
 import { kalender, zeitraum } from '../lib/kalender';
-import { vereinsseite } from '../lib/wege';
+import { mitmachen, vereinsseite } from '../lib/wege';
 
 const { termine, formate } = await kalender();
 ---
@@ -56,6 +56,14 @@ const { termine, formate } = await kalender();
             {data.website && !geplant.some(({ termin }) => termin.website) && <a class="inline-link" href={data.website}>Zum Akademieportal <span aria-hidden="true">↗</span></a>}
           </article>
         ))}
+      </div>
+    </section>
+    <section id="mitmachen" class="section mitmachen-teaser" aria-labelledby="mitmachentitel">
+      <h2 id="mitmachentitel">Mach mit</h2>
+      <div class="wege">
+        <a href={`${mitmachen}#teilnehmen`}><strong>Teilnehmen</strong><span>Melde dich zu einer Akademie an und bring deinen eigenen Programmbeitrag mit.</span></a>
+        <a href={`${mitmachen}#mitarbeiten`}><strong>Mitarbeiten</strong><span>Arbeite in einem Themenkreis des Vereins mit, auch ohne Mitgliedschaft.</span></a>
+        <a href={`${mitmachen}#organisieren`}><strong>Organisieren</strong><span>Mach mit deinem Orgateam eine eigene Akademie, mit dem Verein als Träger.</span></a>
       </div>
     </section>
   </div>

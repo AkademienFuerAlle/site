@@ -2,11 +2,11 @@
 import '@fontsource/eb-garamond/latin-500.css';
 import '@fontsource/eb-garamond/latin-500-italic.css';
 import '../styles/site.css';
-import { impressum, startseite, vereinsseite } from '../lib/wege';
+import { impressum, kontakt, mitmachen, startseite, vereinsseite } from '../lib/wege';
 
 interface Props { titel: string; beschreibung: string; }
 const { titel, beschreibung } = Astro.props;
-const verein = Astro.url.pathname === vereinsseite;
+const aktuell = (weg: string) => Astro.url.pathname === weg ? 'page' : undefined;
 ---
 <!doctype html>
 <html lang="de">
@@ -28,7 +28,8 @@ const verein = Astro.url.pathname === vereinsseite;
         <nav aria-label="Hauptnavigation">
           <a href={`${startseite}#termine`}>Termine</a>
           <a href={`${startseite}#akademien`}>Alle Akademien</a>
-          <a href={vereinsseite} aria-current={verein ? 'page' : undefined}>Über den Verein</a>
+          <a href={vereinsseite} aria-current={aktuell(vereinsseite)}>Über den Verein</a>
+          <a href={mitmachen} aria-current={aktuell(mitmachen)}>Mitmachen</a>
         </nav>
       </div>
     </header>
@@ -37,8 +38,8 @@ const verein = Astro.url.pathname === vereinsseite;
       <div class="container bar">
         <span class="footer-name">Akademien für Alle e.V.</span>
         <nav aria-label="Fußnavigation">
-          <a href="mailto:verein@akademie-fuer-alle.de">Kontakt</a>
-          <a href={impressum} aria-current={Astro.url.pathname === impressum ? 'page' : undefined}>Impressum</a>
+          <a href={`mailto:${kontakt}`}>Kontakt</a>
+          <a href={impressum} aria-current={aktuell(impressum)}>Impressum</a>
         </nav>
       </div>
     </footer>

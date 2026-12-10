@@ -68,6 +68,7 @@ just preview
 | Datum, Ort, tatsächlicher Veranstalter, Quelle und Hinweise einer Ausgabe | `src/content/termine/<format>-<jahr>.json` |
 | Regeln für die Daten | `src/content.config.ts` |
 | Einführung und Vereinsgeschichte | `src/pages/index.astro` und `src/pages/verein.astro` |
+| Teilnehmen, Mitarbeit, Themenkreise und Mitgliedschaft | `src/pages/mitmachen.astro` |
 
 Lokale Arbeitsunterlagen wie das Soul Document liegen im gitignorierten Ordner `references/`. Zum Bauen der Website reichen die Dateien aus dem Repository.
 
