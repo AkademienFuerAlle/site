@@ -1,7 +1,8 @@
 ---
-import '@fontsource/eb-garamond/latin-500.css';
-import '@fontsource/eb-garamond/latin-500-italic.css';
+import '@fontsource/open-sans/latin-400.css';
+import '@fontsource/open-sans/latin-700.css';
 import '../styles/site.css';
+import Logo from './Logo.astro';
 import { impressum, kontakt, mitmachen, startseite, vereinsseite } from '../lib/wege';
 
 interface Props { titel: string; beschreibung: string; }
@@ -13,34 +14,40 @@ const aktuell = (weg: string) => Astro.url.pathname === weg ? 'page' : undefined
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#faf7ef" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="description" content={beschreibung} />
+    <link rel="icon" href={`${startseite}favicon.svg`} type="image/svg+xml" />
     <title>{titel}</title>
   </head>
   <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-    <header class="masthead">
-      <div class="bar container">
-        <a class="wordmark" href={startseite} aria-label="Akademien für Alle e.V. – Startseite">
-          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>Akademien <em>für Alle</em> e.V.</span>
+    <header class="kopf">
+      <div class="container kopf-leiste">
+        <a class="marke" href={startseite} aria-label="Akademien für Alle e.V., zur Startseite">
+          <Logo class="marke-logo" />
+          <span>Akademien für Alle e.V.</span>
         </a>
         <nav aria-label="Hauptnavigation">
           <a href={`${startseite}#termine`}>Termine</a>
-          <a href={`${startseite}#akademien`}>Alle Akademien</a>
-          <a href={vereinsseite} aria-current={aktuell(vereinsseite)}>Über den Verein</a>
+          <a href={`${startseite}#akademien`}>Akademien</a>
+          <a href={vereinsseite} aria-current={aktuell(vereinsseite)}>Verein</a>
           <a href={mitmachen} aria-current={aktuell(mitmachen)}>Mitmachen</a>
         </nav>
       </div>
     </header>
     <main id="inhalt"><slot /></main>
-    <footer>
-      <div class="container bar">
-        <span class="footer-name">Akademien für Alle e.V.</span>
-        <nav aria-label="Fußnavigation">
-          <a href={`mailto:${kontakt}`}>Kontakt</a>
-          <a href={impressum} aria-current={aktuell(impressum)}>Impressum</a>
-        </nav>
+    <footer class="fuss">
+      <div class="container fuss-raster">
+        <Logo class="fuss-logo" />
+        <div>
+          <h2>Kontakt</h2>
+          <p>Akademien für Alle e.V.<br /><a href={`mailto:${kontakt}`}>{kontakt}</a></p>
+          <nav aria-label="Fußnavigation">
+            <a href={vereinsseite}>Über den Verein</a>
+            <a href={mitmachen}>Mitmachen</a>
+            <a href={impressum} aria-current={aktuell(impressum)}>Impressum</a>
+          </nav>
+        </div>
       </div>
     </footer>
   </body>

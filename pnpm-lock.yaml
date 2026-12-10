@@ -8,9 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/eb-garamond':
-        specifier: 5.3.0
-        version: 5.3.0
+      '@fontsource/open-sans':
+        specifier: 5.3.1
+        version: 5.3.1
       astro:
         specifier: 7.3.5
         version: 7.3.5(@types/node@24.19.0)(yaml@2.9.1)
@@ -410,8 +410,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/eb-garamond@5.3.0':
-    resolution: {integrity: sha512-VplwHpB8FLuzl+4G5LDci1b3Z4SghiuXH8XEgaxjnOb5aue5mEt1njmDKeO6iyLeGa73LffU7PC7hzncLRx0ZA==}
+  '@fontsource/open-sans@5.3.1':
+    resolution: {integrity: sha512-wlDkPKQM9qrD98W/7UfeAMv3fBcBX8WZo+EqhFK4ePRCvEAe1LELSz6KJ1UQYa44x9fTXMBOolQZ8lsGx4Q5Rw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2066,7 +2066,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/eb-garamond@5.3.0': {}
+  '@fontsource/open-sans@5.3.1': {}
 
   '@img/colour@1.1.0':
     optional: true

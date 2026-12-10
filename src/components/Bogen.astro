@@ -1,0 +1,20 @@
+---
+// Schrift auf einer Kreisbahn, wie in den Entwürfen von Franzi.
+// form: "bogen" wölbt sich nach oben, "welle" nach unten, "kreis" läuft drei Viertel um einen Kreis.
+interface Props { text: string; form?: 'bogen' | 'welle' | 'kreis'; groesse?: number; class?: string; }
+const { text, form = 'bogen', groesse = 34, class: klasse } = Astro.props;
+
+const formen = {
+  bogen: { box: '0 0 300 105', pfad: 'M 15 98 A 215 215 0 0 1 285 98', start: '50%', anker: 'middle' },
+  welle: { box: '0 0 300 95', pfad: 'M 15 38 A 215 215 0 0 0 285 38', start: '50%', anker: 'middle' },
+  kreis: { box: '0 0 300 300', pfad: 'M 54 246 A 118 118 0 1 1 246 246', start: '0%', anker: 'start' },
+} as const;
+const { box, pfad, start, anker } = formen[form];
+let h = 0;
+for (const z of form + text) h = (h * 31 + z.charCodeAt(0)) >>> 0;
+const id = `bogen-${h.toString(36)}`;
+---
+<svg class:list={['bogen', `bogen-${form}`, klasse]} viewBox={box} aria-hidden="true">
+  <path id={id} d={pfad} fill="none" />
+  <text font-size={groesse} text-anchor={anker}><textPath href={`#${id}`} startOffset={start}>{text}</textPath></text>
+</svg>

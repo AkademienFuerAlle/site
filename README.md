@@ -78,6 +78,8 @@ Lokale Arbeitsunterlagen wie das Soul Document liegen im gitignorierten Ordner `
 
 **Eine Verschiebung veröffentlichen.** Ersetze den bisherigen Termindatensatz durch einen Datensatz wie `maerft-2028.json`. Er enthält das angekündigte Jahr und die öffentliche Formulierung. Wenn der Termin feststeht, stelle denselben Eintrag auf `fest` um und ergänze die konkreten Daten. Im Kalender erscheint eine bestätigte Ausgabe bis einschließlich ihres letzten Tages in der Zeitzone Europe/Berlin. Die Formatbeschreibung bleibt danach zugänglich.
 
+**Gestaltung.** Farben und Schrift (Open Sans) stehen als Variablen am Anfang von `src/styles/site.css`. Das Logo liegt als Vektor in `public/logo.svg` und übernimmt die Textfarbe seiner Umgebung. Gebogene Schrift erzeugt `src/components/Bogen.astro`.
+
 Änderungen an Inhalten benötigen keine Änderung an den Seitenvorlagen. Prüfe jede Änderung mit `just check` und `just build`. Öffne einen Pull Request zur redaktionellen Freigabe. Hinweise und Korrekturen erreichen die Redaktion über die bestehenden Kanäle.
 
 Die ersten Einträge beruhen auf den öffentlichen Veranstaltungstexten und Ausgabekonfigurationen aus Portal Danach sowie den Vereinsankündigungen zur Sportakademie und zur Verschiebung der Märft. Portalinhalte werden redaktionell übernommen. Aktuelle Mitteilungen des Vereins können ältere Portalangaben ersetzen.

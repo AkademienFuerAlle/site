@@ -1,0 +1,9 @@
+---
+import { startseite } from '../lib/wege';
+
+interface Props { class?: string; label?: string; }
+const { class: klasse, label } = Astro.props;
+---
+<svg class:list={['logo', klasse]} viewBox="0 0 2481 2481" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <use href={`${startseite}logo.svg#logo`} />
+</svg>
