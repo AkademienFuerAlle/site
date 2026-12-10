@@ -1,0 +1,93 @@
+---
+// MOCKUP: Rechtsträgerschaft, Finanzabwicklung und Patensystem kommen nacheinander von außen,
+// laufen auf einer Spirale in den Kreis und bleiben an ihrem Platz stehen. Dann gehen zwei,
+// eine bleibt, und die beiden kommen wieder. Welche bleibt, wechselt jede Runde.
+// Ohne JavaScript oder bei reduzierter Bewegung steht der Kreis einfach still.
+const M = 240;            // Mittelpunkt in der viewBox 0 0 480 480
+const R = 140;            // Radius des fertigen Kreises
+const DREHUNG = 200;      // so viele Grad läuft die Spirale um den Kreis
+const SPANNE = 95;        // Bogen je Wort, dazwischen 25° Luft
+const LUECKE = 25;
+// Abstand vom Kreis: in der Lücke ein sanfter S-Bogen nach außen (damit die Nachbarn frei bleiben),
+// danach eine gleichmäßig weiter werdende Spirale.
+const HUB = 24, STEIGUNG = 0.45;
+const abstandVomKreis = (phi: number) =>
+  HUB * (1 - Math.cos(Math.PI * Math.min(phi, 2 * LUECKE) / (2 * LUECKE))) / 2 + STEIGUNG * phi;
+const grad = Math.PI / 180;
+
+const pt = (winkel: number, r: number) => [M + r * Math.cos(winkel * grad), M + r * Math.sin(winkel * grad)];
+const laenge = (punkte: number[][]) => punkte.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - punkte[i][0], p[1] - punkte[i][1]), 0);
+const spirale = (von: number, richtung: 1 | -1) => Array.from({ length: 151 }, (_, k) => {
+  const phi = DREHUNG * (richtung < 0 ? 1 - k / 150 : k / 150);
+  return pt(von + richtung * phi, R + abstandVomKreis(phi));
+});
+
+const woerter = [
+  { text: 'rechtsträgerschaft', anfang: 270 - SPANNE / 2, abstand: 0 },
+  { text: 'finanzabwicklung', anfang: 30 - SPANNE / 2, abstand: .02 },
+  { text: 'patensystem', anfang: 150 - SPANNE / 2, abstand: .14 },
+].map(({ text, anfang, abstand }, i) => {
+  const hinein = spirale(anfang, -1);            // endet am Anfang des eigenen Platzes
+  const hinaus = spirale(anfang + SPANNE, 1);    // beginnt am Ende des eigenen Platzes
+  const bogen = R * SPANNE * grad;
+  const zahl = (p: number[]) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  const d = `M ${hinein.map(zahl).join(' L ')} A ${R} ${R} 0 0 1 ${zahl(hinaus[0])} L ${hinaus.slice(1).map(zahl).join(' L ')}`;
+  const vorlauf = laenge(hinein);
+  return { text, abstand, id: `traegerring-${i}`, d, ruhe: vorlauf + bogen / 2, gesamt: vorlauf + bogen + laenge(hinaus) };
+});
+---
+<svg class="traegerring" viewBox="0 0 480 480" aria-hidden="true">
+  {woerter.map(w => <path id={w.id} d={w.d} fill="none" />)}
+  {woerter.map(w => (
+    <text font-size="20" text-anchor="middle" style={`letter-spacing:${w.abstand}em`}>
+      <textPath href={`#${w.id}`} startOffset={w.ruhe.toFixed(1)} data-ruhe={w.ruhe} data-gesamt={w.gesamt}>{w.text}</textPath>
+    </text>
+  ))}
+  <text class="tr-mitte" x={M} y={M - 6} text-anchor="middle" font-size="27">euer</text>
+  <text class="tr-mitte" x={M} y={M + 26} text-anchor="middle" font-size="27">Orgateam</text>
+</svg>
+
+<script>
+  // Ablauf als feste Zeitleiste: Aus der vergangenen Zeit ergibt sich, wo jedes Wort steht.
+  // Zum Prüfen lässt sich ein Zeitpunkt einfrieren, etwa /verein/?ringzeit=9000
+  const ring = document.querySelector<SVGSVGElement>('.traegerring');
+  if (ring && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const woerter = [...ring.querySelectorAll<SVGTextPathElement>('textPath')].map(tp => {
+      const breite = (tp.parentNode as SVGTextElement).getComputedTextLength();
+      return { tp, vorher: -breite / 2 - 4, ruhe: Number(tp.dataset.ruhe), nachher: Number(tp.dataset.gesamt) + breite / 2 + 4 };
+    });
+    const EIN = 2600, ABSTAND_ANFANG = 1100;      // Hereinkommen, Abstand beim ersten Mal
+    const VOLL = 3200, AUS = 2200, ABSTAND = 800, ALLEIN = 1800;
+    const ANFANG = 2 * ABSTAND_ANFANG + EIN;      // danach stehen alle drei
+    const RUNDE = VOLL + 2 * ABSTAND + AUS + ALLEIN + EIN;
+    const bremsen = (p: number) => 1 - (1 - p) ** 3;
+    const anfahren = (p: number) => p ** 2.4;
+    const anteil = (t: number, start: number, dauer: number) => Math.min(1, Math.max(0, (t - start) / dauer));
+
+    const lage = (t: number, i: number) => {
+      const w = woerter[i];
+      const herein = (start: number) => w.vorher + (w.ruhe - w.vorher) * bremsen(anteil(t, start, EIN));
+      if (t < ANFANG) return herein(i * ABSTAND_ANFANG);
+      const runde = Math.floor((t - ANFANG) / RUNDE);
+      const tau = (t - ANFANG) % RUNDE;
+      const bleibt = runde % 3;
+      if (i === bleibt) return w.ruhe;
+      const reihe = [0, 1, 2].filter(j => j !== bleibt).indexOf(i);   // 0 oder 1
+      const ausStart = VOLL + reihe * ABSTAND;
+      const einStart = VOLL + ABSTAND + AUS + ALLEIN + reihe * ABSTAND;
+      if (tau < ausStart) return w.ruhe;
+      if (tau < ausStart + AUS) return w.ruhe + (w.nachher - w.ruhe) * anfahren(anteil(tau, ausStart, AUS));
+      if (tau < einStart) return w.vorher;
+      return herein(einStart + (t - tau));
+    };
+    const zeige = (t: number) => woerter.forEach((w, i) => w.tp.setAttribute('startOffset', lage(t, i).toFixed(1)));
+
+    const eingefroren = new URLSearchParams(location.search).get('ringzeit');
+    if (eingefroren !== null) zeige(Number(eingefroren));
+    else {
+      const t0 = performance.now();
+      const schritt = () => { zeige(performance.now() - t0); requestAnimationFrame(schritt); };
+      requestAnimationFrame(schritt);
+    }
+  }
+</script>

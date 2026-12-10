@@ -1,0 +1,70 @@
+---
+// MOCKUP: Verspielte Schriftformen nach den "Kernideen" im Branding-Entwurf von Franzi.
+// Jede Form hat eine oder zwei Zeilen. Ein "|" im Text teilt eine Zeile in Abschnitte,
+// die nacheinander mit wachsendem Buchstabenabstand gesetzt werden (wie bei "Rauskommen").
+interface Props { form: Form; texte: string[]; class?: string; }
+type Form = keyof typeof formen;
+type Zeile = { pfad: string; groesse: number; start?: string; anker?: 'start' | 'middle'; abstand?: number[]; laenge?: number };
+
+const formen = {
+  // geschlossener Kreis, der Text läuft einmal ganz herum ("Kreise sind sicher")
+  ring: { box: '0 0 220 220', zeilen: [{ pfad: 'M 40 110 A 70 70 0 1 1 180 110 A 70 70 0 1 1 40 110', groesse: 29, start: '0%', anker: 'start', laenge: 436 }] },
+  // gerade und gesperrt, dann biegt das zweite Wort um die Ecke ("h o r i z o n t erweitern")
+  horizont: { box: '0 12 345 170', zeilen: [{ pfad: 'M 0 50 L 226 50 A 70 70 0 0 1 296 120 L 296 260', groesse: 28, start: '0%', anker: 'start', abstand: [.42, .03] }] },
+  // zwei parallele Bögen um denselben Mittelpunkt, die ineinander liegen
+  parallel: { box: '0 15 300 135', zeilen: [
+    { pfad: 'M 39.4 98.7 A 150 150 0 0 1 260.6 98.7', groesse: 38 },
+    { pfad: 'M 65.9 135.5 A 106 106 0 0 1 234.1 135.5', groesse: 28 },
+  ] },
+  // gerade, dann um die Ecke nach unten ("Safe Spa-c-e")
+  haken: { box: '0 0 250 175', zeilen: [{ pfad: 'M 15 50 L 150 50 A 42 42 0 0 1 192 92 L 192 220', groesse: 44, start: '0%', anker: 'start' }] },
+  // längere Gerade, für längere Wörter ("organisier-en")
+  winkel: { box: '0 0 300 165', zeilen: [{ pfad: 'M 20 60 L 185 60 A 60 60 0 0 1 245 120 L 245 220', groesse: 38, start: '0%', anker: 'start' }] },
+  // zwei Bögen, die sich zu einer Linse schließen ("unterschiedliche / Perspektiven")
+  linse: { box: '0 0 300 175', zeilen: [
+    { pfad: 'M 35 112 A 118 118 0 0 1 265 112', groesse: 25 },
+    { pfad: 'M 45 100 A 135 135 0 0 0 255 100', groesse: 36 },
+  ] },
+  // gerade, weit gesperrt ("H o r i z o n t")
+  gesperrt: { box: '0 0 300 115', zeilen: [
+    { pfad: 'M -40 48 L 340 48', groesse: 30, abstand: [.42] },
+    { pfad: 'M -40 98 L 340 98', groesse: 30, abstand: [.42] },
+  ] },
+  // zwei flache, leicht gegeneinander gekippte Bögen ("Verbindung / & Austausch")
+  doppelbogen: { box: '0 0 300 135', zeilen: [
+    { pfad: 'M 20 78 A 210 210 0 0 1 280 64', groesse: 38 },
+    { pfad: 'M 70 122 A 190 190 0 0 1 255 104', groesse: 27 },
+  ] },
+  // Spirale von innen nach außen, mit wachsendem Abstand ("SpaßSpaßSpa ß S p a ß")
+  spirale: { box: '-5 -10 310 290', zeilen: [
+    { pfad: 'M 105 140 A 45 45 0 0 1 195 140 A 63 63 0 0 1 69 140 A 81 81 0 0 1 231 140 A 99 99 0 0 1 33 140 A 117 117 0 0 1 267 140', groesse: 28, start: '1%', anker: 'start', abstand: [0, .12, .3, .6, 1, 1.4] },
+  ] },
+  // steigender Schwung, der nach oben ausläuft ("Ra us k o m m e n")
+  huegel: { box: '0 0 300 165', zeilen: [{ pfad: 'M 15 150 A 210 210 0 0 0 285 18', groesse: 36, abstand: [0, .2, .5] }] },
+  // liegende S-Welle
+  welle: { box: '0 0 300 125', zeilen: [{ pfad: 'M 5 90 C 60 35, 110 30, 150 62 S 240 95, 295 40', groesse: 38, abstand: [.04] }] },
+  // enge Kuppel
+  kuppel: { box: '0 0 300 135', zeilen: [{ pfad: 'M 25 125 A 128 128 0 0 1 275 125', groesse: 34, abstand: [.08] }] },
+} satisfies Record<string, { box: string; zeilen: Zeile[] }>;
+
+const { form, texte, class: klasse } = Astro.props;
+const { box, zeilen } = formen[form];
+let h = 0;
+for (const z of form + texte.join()) h = (h * 31 + z.charCodeAt(0)) >>> 0;
+const id = `schwung-${h.toString(36)}`;
+const teile = zeilen.map((z: Zeile, i) => ({
+  ...z,
+  id: `${id}-${i}`,
+  abschnitte: (texte[i] ?? '').split('|').map((t, j) => ({ t, abstand: z.abstand?.[j] ?? z.abstand?.at(-1) ?? .02 })),
+}));
+---
+<svg class:list={['bogen', 'schwung', `schwung-${form}`, klasse]} viewBox={box} aria-hidden="true">
+  {teile.map(z => <path id={z.id} d={z.pfad} fill="none" />)}
+  {teile.map(z => (
+    <text font-size={z.groesse} text-anchor={z.anker ?? 'middle'}>
+      <textPath href={`#${z.id}`} startOffset={z.start ?? '50%'} textLength={z.laenge} lengthAdjust={z.laenge ? 'spacing' : undefined}>
+        {z.abschnitte.map(a => <tspan style={`letter-spacing:${a.abstand}em`}>{a.t}</tspan>)}
+      </textPath>
+    </text>
+  ))}
+</svg>

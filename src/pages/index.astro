@@ -3,11 +3,11 @@ import Seite from '../components/Seite.astro';
 import Logo from '../components/Logo.astro';
 import Ringe from '../components/Ringe.astro';
 import Bogen from '../components/Bogen.astro';
+import MachMit from '../components/MachMit.astro';
 import { kalender, zeitraum } from '../lib/kalender';
-import { mitmachen, vereinsseite } from '../lib/wege';
+import { akademieseite, vereinsseite } from '../lib/wege';
 
 const { termine, formate } = await kalender();
-const punkte = ['tuerkis', 'lila', 'gelb'];
 ---
 <Seite titel="Akademien für Alle e.V. – Akademien und Termine" beschreibung="Entdecke die kommenden Akademien verschiedener Veranstalter und lerne den Verein Akademien für Alle e.V. kennen.">
   <section class="start" aria-labelledby="titel">
@@ -24,16 +24,17 @@ const punkte = ['tuerkis', 'lila', 'gelb'];
     </div>
   </section>
 
-  <section id="termine" class="band" aria-labelledby="termintitel">
+  <section id="termine" class="band mit-glut" aria-labelledby="termintitel">
+    <span class="glut glut-minze" style="--g:44rem;--o:.45;right:-16rem;bottom:-22rem" aria-hidden="true"></span>
     <div class="container">
       <h2 id="termintitel">Kommende Termine</h2>
       <p class="vorspann">Hier findest du Akademien unseres Vereins und anderer Veranstalter.</p>
       {termine.length ? (
         <ul class="termine">
-          {termine.map(({ termin, akademie }, i) => (
+          {termine.map(({ termin, akademie }) => (
             <li>
-              <a class="termin" href={`#${akademie.id}`}>
-                <span class:list={['punkt', punkte[i % 3]]} aria-hidden="true"></span>
+              <a class="termin" href={akademieseite(akademie.id)}>
+                <span class:list={['punkt', akademie.data.farbe]} aria-hidden="true"></span>
                 <span class="zeit">{zeitraum(termin)}</span>
                 <span class="termin-name">{akademie.data.name}<small>{termin.veranstalter}</small></span>
                 <span class="ort">{termin.ort}</span>
@@ -51,36 +52,18 @@ const punkte = ['tuerkis', 'lila', 'gelb'];
       <h2 id="akademietitel" class="nur-vorlesen">Alle Akademien</h2>
       <div class="formate">
         {formate.map(({ akademie: { id, data }, geplant, verschoben }) => (
-          <article id={id} class="format">
-            <h3>{data.name}</h3>
+          <a id={id} class="format-karte" href={akademieseite(id)}>
+            <h3><span class:list={['punkt', data.farbe]} aria-hidden="true"></span>{data.name}</h3>
             <p>{data.beschreibung}</p>
-            <p class="zielgruppe">{data.zielgruppe}</p>
-            {geplant.map(({ termin }) => (
-              <div class="ausgabe">
-                <strong>{zeitraum(termin)}</strong>
-                <span>{termin.ort}</span>
-                <small>Veranstalter: {termin.veranstalter}</small>
-                {termin.hinweis && <p>{termin.hinweis}</p>}
-                {termin.website && <a class="textlink" href={termin.website}>Zum Akademieportal</a>}
-              </div>
-            ))}
-            {verschoben.map(e => <div class="ausgabe"><strong>{e.hinweis}</strong><small>Veranstalter: {e.veranstalter}</small></div>)}
-            {!geplant.length && !verschoben.length && <div class="ausgabe"><strong>Der nächste Termin steht noch nicht fest.</strong><small>Veranstalter: {data.veranstalter}</small></div>}
-            {data.website && !geplant.some(({ termin }) => termin.website) && <a class="textlink" href={data.website}>Zum Akademieportal</a>}
-          </article>
+            <span class="format-naechste">
+              {geplant[0] ? `${zeitraum(geplant[0].termin)} · ${geplant[0].termin.ort}` : verschoben[0] ? `Verschoben auf ${verschoben[0].jahr}` : 'Der nächste Termin steht noch nicht fest.'}
+            </span>
+            <span class="textlink">Zur Akademie</span>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section id="mitmachen" class="band band-papier" aria-labelledby="mitmachentitel">
-    <div class="container">
-      <h2 id="mitmachentitel">Mach mit</h2>
-      <div class="drei">
-        <a href={`${mitmachen}#teilnehmen`}><Bogen text="teilnehmen" groesse={40} /><span>Melde dich zu einer Akademie an und bring deinen eigenen Programmbeitrag mit.</span></a>
-        <a href={`${mitmachen}#mitarbeiten`}><Bogen text="mitarbeiten" form="welle" groesse={40} /><span>Arbeite in einem Themenkreis des Vereins mit, auch ohne Mitgliedschaft.</span></a>
-        <a href={`${mitmachen}#organisieren`}><Bogen text="organisieren" groesse={40} /><span>Mach mit deinem Orgateam eine eigene Akademie, mit dem Verein als Träger.</span></a>
-      </div>
-    </div>
-  </section>
+  <MachMit variante="bogen" />
 </Seite>

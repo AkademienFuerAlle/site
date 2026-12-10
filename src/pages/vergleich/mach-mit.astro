@@ -1,0 +1,24 @@
+---
+// MOCKUP: Vergleichsseite, nur zum Auswählen. Wird nicht verlinkt und fliegt wieder raus.
+import Seite from '../../components/Seite.astro';
+import MachMit from '../../components/MachMit.astro';
+
+const varianten = [
+  ['bogen', 'Ein gemeinsamer Bogen', 'Ein einziger Bogen verbindet die drei Wege. Die Kurve hat einen Grund: Es sind drei Wege in dieselbe Sache. Fährst du über eine Spalte, färbt sich ihr Wort.'],
+  ['karten', 'Gleicher Bogen, als Karten', 'Nah am Original: jedes Wort auf demselben kleinen Bogen, damit nichts zufällig wirkt. Jede Spalte ist eine Karte, die sich beim Darüberfahren leicht hebt.'],
+  ['gerade', 'Ohne Kurven', 'Am ruhigsten: Farbpunkt wie bei den Terminen, fette Überschrift, Text und Link. Die Kurven bleiben anderen Stellen vorbehalten.'],
+] as const;
+---
+<Seite titel="Vergleich: Mach mit" beschreibung="Mockup zum Vergleichen von drei Varianten.">
+  {varianten.map(([variante, name, erklaerung], i) => (
+    <>
+      <div class="vergleich-schild">
+        <div class="container">
+          <strong>Variante {i + 1}: {name}</strong>
+          <p>{erklaerung}</p>
+        </div>
+      </div>
+      <MachMit variante={variante} titelId={`mm-${variante}`} />
+    </>
+  ))}
+</Seite>

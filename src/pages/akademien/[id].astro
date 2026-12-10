@@ -1,0 +1,73 @@
+---
+// MOCKUP: eine eigene Seite je Akademie, erzeugt aus src/content/akademien/<id>.json.
+// Alles Wichtige (Beschreibung, Termin, Ort, Portal) steht im farbigen Kopf.
+import { getCollection } from 'astro:content';
+import Seite from '../../components/Seite.astro';
+import Bogen from '../../components/Bogen.astro';
+import { kalender, zeitraum } from '../../lib/kalender';
+import { akademieseite, startseite } from '../../lib/wege';
+
+export async function getStaticPaths() {
+  return (await getCollection('akademien')).map(a => ({ params: { id: a.id } }));
+}
+
+const { formate } = await kalender();
+const i = formate.findIndex(f => f.akademie.id === Astro.params.id);
+const { akademie: { data }, geplant, verschoben } = formate[i];
+// Kurze Namen sitzen auf einem Bogen, lange laufen um den Kreis.
+const kurz = data.name.length < 12;
+const groesse = kurz ? Math.min(72, Math.floor(260 / (data.name.length * 0.62))) : Math.min(56, Math.floor(540 / (data.name.length * 0.66)));
+const portal = data.website && !geplant.some(({ termin }) => termin.website) ? data.website : undefined;
+---
+<Seite titel={`${data.name} – Akademien für Alle e.V.`} beschreibung={data.beschreibung}>
+  <section class="band band-nacht mit-glut akademie-kopf" aria-labelledby="akademie-name">
+    <span class:list={['glut', `glut-${data.farbe}`]} style="--g:46rem;--o:.42;left:-14rem;bottom:-24rem" aria-hidden="true"></span>
+    <div class="container seitlich">
+      <Bogen text={data.name.toLowerCase()} form={kurz ? 'bogen' : 'kreis'} groesse={groesse} class="bogen-gross" />
+      <div>
+        <a class="zurueck" href={`${startseite}#akademien`}>Alle Akademien</a>
+        <h1 id="akademie-name" class="nur-vorlesen">{data.name}</h1>
+        <p class="akademie-text">{data.beschreibung}</p>
+        <p class="zielgruppe">{data.zielgruppe}</p>
+
+        <div class="akademie-termine">
+          {geplant.map(({ termin }) => (
+            <div class="akademie-termin">
+              <strong class="akademie-datum"><span class:list={['punkt', data.farbe]} aria-hidden="true"></span>{zeitraum(termin)}</strong>
+              <span class="akademie-ort">{termin.ort}</span>
+              <small>Veranstalter: {termin.veranstalter}</small>
+              {termin.hinweis && <p>{termin.hinweis}</p>}
+              {termin.website && <a class="textlink" href={termin.website}>Zum Akademieportal</a>}
+            </div>
+          ))}
+          {verschoben.map(e => (
+            <div class="akademie-termin">
+              <strong class="akademie-datum"><span class:list={['punkt', data.farbe]} aria-hidden="true"></span>{e.jahr}</strong>
+              <span class="akademie-ort">{e.hinweis}</span>
+              <small>Veranstalter: {e.veranstalter}</small>
+            </div>
+          ))}
+          {!geplant.length && !verschoben.length && (
+            <div class="akademie-termin">
+              <strong class="akademie-datum"><span class:list={['punkt', data.farbe]} aria-hidden="true"></span>Termin folgt</strong>
+              <span class="akademie-ort">Der nächste Termin steht noch nicht fest.</span>
+              <small>Veranstalter: {data.veranstalter}</small>
+            </div>
+          )}
+        </div>
+        {portal && <a class="textlink akademie-portal" href={portal}>Zum Akademieportal</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-papier" aria-labelledby="weitere-titel">
+    <div class="container">
+      <h2 id="weitere-titel">Weitere Akademien</h2>
+      <ul class="weitere">
+        {formate.map(({ akademie: a }, j) => j !== i && (
+          <li><a href={akademieseite(a.id)}><span class:list={['punkt', a.data.farbe]} aria-hidden="true"></span>{a.data.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Seite>

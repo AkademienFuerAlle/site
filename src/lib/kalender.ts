@@ -2,6 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 type Ausgabe = CollectionEntry<'termine'>['data'];
 export type Termin = Extract<Ausgabe, { status: 'fest' }>;
+type Verschiebung = Extract<Ausgabe, { status: 'verschoben' }>;
 const formatter = new Intl.DateTimeFormat('de-DE', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 });
@@ -22,7 +23,7 @@ export async function kalender() {
     .sort((a, b) => a.beginn.localeCompare(b.beginn))
     .map(termin => ({ termin, akademie: nachId.get(termin.akademie.id)! }));
   const formate = akademien.sort((a, b) => a.data.name.localeCompare(b.data.name, 'de')).map(akademie => {
-    const verschoben = ausgaben.map(e => e.data).filter(e =>
+    const verschoben = ausgaben.map(e => e.data).filter((e): e is Verschiebung =>
       e.status === 'verschoben' && e.akademie.id === akademie.id && e.jahr >= Number(heute.slice(0, 4))
     );
     return { akademie, verschoben, geplant: termine.filter(e => e.akademie.id === akademie.id) };

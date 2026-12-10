@@ -1,0 +1,50 @@
+---
+// MOCKUP: drei ruhigere Varianten für "Mach mit" auf der Startseite.
+//   bogen  – ein gemeinsamer Bogen verbindet die drei Wege, darunter drei Spalten
+//   karten – derselbe kleine Bogen für jeden Weg, jede Spalte ist eine Karte
+//   gerade – ohne Kurven: Farbpunkt, fette Überschrift, Text, Link
+import Bogen from './Bogen.astro';
+import { mitmachen } from '../lib/wege';
+
+interface Props { variante: 'bogen' | 'karten' | 'gerade'; titelId?: string; }
+const { variante, titelId = 'mitmachentitel' } = Astro.props;
+
+const wege = [
+  { wort: 'teilnehmen', punkt: 'tuerkis', ziel: `${mitmachen}#teilnehmen`, text: 'Melde dich zu einer Akademie an und bring deinen eigenen Programmbeitrag mit.', link: 'So nimmst du teil' },
+  { wort: 'mitarbeiten', punkt: 'lila', ziel: `${mitmachen}#mitarbeiten`, text: 'Arbeite in einem Themenkreis des Vereins mit, auch ohne Mitgliedschaft.', link: 'Themenkreise ansehen' },
+  { wort: 'organisieren', punkt: 'gelb', ziel: `${mitmachen}#organisieren`, text: 'Mach mit deinem Orgateam eine eigene Akademie, mit dem Verein als Träger.', link: 'Eine Akademie organisieren' },
+];
+// Der gemeinsame Bogen spannt sich über die volle Breite; die Wörter sitzen über den Spaltenmitten.
+const lagen = ['14%', '50%', '86%'];
+const pfadId = `${titelId}-bogen`;
+---
+<section id="mitmachen" class:list={['band', 'band-papier', 'mm', `mm-${variante}`]} aria-labelledby={titelId}>
+  <div class="container">
+    <h2 id={titelId}>Mach mit</h2>
+
+    {variante === 'bogen' && (
+      <svg class="bogen mm-bogen-svg" viewBox="0 -18 1100 150" aria-hidden="true">
+        <path id={pfadId} d="M 20 120 A 1600 1600 0 0 1 1080 120" fill="none" />
+        {wege.map((w, i) => (
+          <a href={w.ziel} tabindex="-1">
+            <text class={`mm-wort mm-wort-${i}`} font-size="42" text-anchor="middle">
+              <textPath href={`#${pfadId}`} startOffset={lagen[i]}>{w.wort}</textPath>
+            </text>
+          </a>
+        ))}
+      </svg>
+    )}
+
+    <div class="drei mm-spalten">
+      {wege.map((w, i) => (
+        <a class={`mm-spalte mm-spalte-${i}`} href={w.ziel}>
+          {variante === 'karten' && <Bogen text={w.wort} groesse={40} />}
+          {variante === 'gerade' && <strong class="mm-titel"><span class:list={['punkt', w.punkt]} aria-hidden="true"></span>{w.wort}</strong>}
+          {variante === 'bogen' && <strong class="mm-titel mm-nur-mobil">{w.wort}</strong>}
+          <span class="mm-text">{w.text}</span>
+          <span class="textlink">{w.link}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

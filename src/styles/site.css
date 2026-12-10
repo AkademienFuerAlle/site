@@ -154,3 +154,114 @@ p { margin: 0 0 1em; max-width: 62ch; }
   .fuss-logo { width: 150px; }
 }
 .section { padding-block: clamp(2rem, 5vw, 4rem); }
+
+/* ===================== MOCKUP (Branch spike/kreise-mitmachen) ===================== */
+:root { --orange: #ff9a2e; --minze: #2de8b4; --gelb-blass: #fbf49b; }
+
+/* Farbschein und angeschnittene Kreise aus den "Losen Versuchen" */
+.mit-glut { position: relative; overflow: hidden; isolation: isolate; }
+.glut {
+  position: absolute; z-index: -1; pointer-events: none; border-radius: 50%;
+  width: var(--g, 42rem); aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--farbe), color-mix(in srgb, var(--farbe) 40%, transparent) 55%, transparent);
+  opacity: var(--o, .55);
+}
+.glut-minze { --farbe: var(--minze); }
+.glut-orange { --farbe: var(--orange); }
+.glut-lila { --farbe: var(--lila); }
+.glut-tuerkis { --farbe: var(--tuerkis); }
+.vollkreis { position: absolute; z-index: -1; pointer-events: none; border-radius: 50%; width: var(--g, 26rem); aspect-ratio: 1; background: var(--gelb-blass); }
+
+/* Verspielte Schriftformen */
+.schwung { overflow: visible; }
+
+/* Mach mit: drei ruhigere Varianten (Vergleich unter /vergleich/mach-mit/) */
+.mm .drei { margin-top: 1.2rem; }
+.mm-spalte {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; text-decoration: none;
+  border-radius: 1.6rem; padding: 1.4rem 1.6rem 1.6rem; margin: 0 -1.6rem;
+  transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.mm-spalte:hover, .mm-spalte:focus-visible { background: var(--weiss); }
+.mm-spalte .textlink { margin-top: auto; padding-top: .8rem; }
+.mm-spalte:hover .textlink { text-decoration-color: currentColor; }
+.mm-titel { display: flex !important; align-items: center; gap: .6rem; font-size: 1.55rem; line-height: 1.2; margin-bottom: .5rem; }
+.mm-titel .punkt { width: .75em; height: .75em; flex: none; }
+
+.mm-bogen { text-align: center; }
+.mm-bogen .mm-spalte { align-items: center; }
+.mm-bogen-svg { width: 100%; height: auto; margin: .5rem 0 -2rem; color: var(--gruen); }
+.mm-wort { transition: fill .2s ease; }
+.mm-bogen:has(.mm-spalte-0:hover, .mm-spalte-0:focus-visible) .mm-wort-0,
+.mm-bogen:has(.mm-spalte-1:hover, .mm-spalte-1:focus-visible) .mm-wort-1,
+.mm-bogen:has(.mm-spalte-2:hover, .mm-spalte-2:focus-visible) .mm-wort-2,
+.mm-bogen-svg a:hover .mm-wort { fill: var(--violett); }
+.mm-nur-mobil { display: none !important; }
+
+.mm-karten .drei { gap: 1.5rem; }
+.mm-karten .mm-spalte { background: var(--weiss); margin: 0; padding: 1rem 1.6rem 1.8rem; }
+.mm-karten .mm-spalte:hover, .mm-karten .mm-spalte:focus-visible { transform: translateY(-4px); box-shadow: 0 16px 32px -20px rgb(33 13 65 / .4); }
+.mm-karten .bogen { width: 100%; margin: 0 0 .6rem; }
+
+.vergleich-schild { background: var(--pflaume); color: var(--weiss); padding-block: 1.3rem; }
+.vergleich-schild p { margin: .3rem 0 0; color: #e4dff8; font-size: .95rem; }
+
+/* Wofür wir stehen: jede Kernidee mit eigener Form */
+.werte .schwung { width: 100%; height: 9rem; margin: 0 auto 1.4rem; }
+.werte .schwung-spirale { transform: scale(1.4) translateY(-6%); }
+
+/* Wie wir Orgateams unterstützen: drei Leistungen finden zu einem Kreis zusammen */
+.traegerring {
+  width: min(420px, 112%); margin: 1rem 0 0 -6%; overflow: hidden; color: var(--tuerkis);
+  -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+}
+.traegerring text { font-family: var(--sans); font-weight: 700; fill: currentColor; }
+.traegerring .tr-mitte { fill: var(--weiss); }
+/* Startseite: Akademien als Karten, die zur eigenen Seite führen */
+.format-karte {
+  position: relative; display: flex; flex-direction: column; gap: .3rem; padding: 1.6rem 1.8rem 1.8rem;
+  margin: -1.6rem -1.8rem; border-radius: 1.6rem; text-decoration: none; scroll-margin-top: 1.5rem;
+  transition: background .25s ease;
+}
+.format-karte:hover { background: rgb(255 255 255 / .06); }
+.format-karte h3 { display: flex; align-items: center; gap: .7rem; font-size: 1.6rem; color: var(--tuerkis); margin-bottom: .4rem; }
+.format-karte h3 .punkt { width: .9rem; height: .9rem; flex: none; }
+.format-karte p { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: .6rem; }
+.format-naechste { font-weight: 700; }
+.format-karte .textlink { align-self: flex-start; margin-top: .5rem; }
+.format-karte:hover .textlink { text-decoration-color: currentColor; }
+
+/* Eigene Seite je Akademie */
+.akademie-kopf { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.akademie-kopf .seitlich { align-items: center; }
+.zurueck { display: inline-block; margin-bottom: 1.4rem; font-weight: 700; font-size: .95rem; color: var(--lavendel); }
+.akademie-text { font-size: clamp(1.15rem, 1.7vw, 1.35rem); }
+.akademie-termine { display: grid; gap: 1.8rem; margin-top: 2.4rem; }
+.akademie-datum { display: flex; align-items: center; gap: .7rem; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; margin-bottom: .35rem; }
+.akademie-datum .punkt { width: .7em; height: .7em; flex: none; }
+.akademie-ort { display: block; font-size: 1.15rem; }
+.akademie-termin small { display: block; margin-top: .15rem; color: var(--lavendel); font-size: .92rem; }
+.akademie-termin p { margin: .7rem 0 0; }
+.akademie-termin .textlink, .akademie-portal { display: inline-block; margin-top: 1rem; }
+.punkt.orange { background: var(--orange); }
+.punkt.violett { background: var(--violett); }
+.glut-gelb { --farbe: var(--gelb); }
+.glut-violett { --farbe: var(--violett); }
+.weitere { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .8rem; }
+.weitere a {
+  display: inline-flex; align-items: center; gap: .65rem; padding: .7rem 1.3rem .7rem 1rem; border-radius: 999px;
+  background: var(--weiss); font-weight: 700; text-decoration: none; transition: background .2s ease;
+}
+.weitere a:hover { background: var(--tuerkis); }
+.weitere .punkt { width: 1rem; height: 1rem; }
+
+@media (max-width: 700px) {
+  .mm-bogen { text-align: left; }
+  .mm-bogen-svg { display: none; }
+  .mm-bogen .mm-spalte { align-items: flex-start; }
+  .mm-nur-mobil { display: flex !important; }
+  .mm-spalte { margin: 0 -1rem; padding: 1rem; }
+  .mm-karten .mm-spalte { margin: 0; padding: .8rem 1.2rem 1.4rem; }
+  .format-karte { margin: -1rem -1rem; padding: 1rem; }
+}
