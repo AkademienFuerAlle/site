@@ -1,0 +1,10 @@
+---
+// Drei sich überlagernde Kreise aus dem Branding-Entwurf.
+interface Props { class?: string; }
+const { class: klasse } = Astro.props;
+---
+<svg class:list={['kreise', klasse]} viewBox="0 0 200 300" aria-hidden="true">
+  <circle cx="100" cy="75" r="70" fill="#75e6da" />
+  <circle cx="100" cy="150" r="70" fill="#bf8fff" style="mix-blend-mode:multiply" />
+  <circle cx="100" cy="225" r="70" fill="#f8e600" fill-opacity=".45" style="mix-blend-mode:multiply" />
+</svg>

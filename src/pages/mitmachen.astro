@@ -1,6 +1,7 @@
 ---
 import Seite from '../components/Seite.astro';
-import Druckmotiv from '../components/Druckmotiv.astro';
+import Kreise from '../components/Kreise.astro';
+import Bogen from '../components/Bogen.astro';
 import { kontakt, startseite } from '../lib/wege';
 
 const mail = (betreff: string) => `mailto:${kontakt}?subject=${encodeURIComponent(betreff)}`;
@@ -18,53 +19,61 @@ const themenkreise = [
 ];
 ---
 <Seite titel="Mitmachen – Akademien für Alle e.V." beschreibung="Wie du an einer Akademie teilnimmst, im Verein mitarbeitest, eine eigene Akademie organisierst oder Mitglied wirst.">
-  <div class="container">
-    <section class="hero">
-      <div class="hero-copy">
-        <h1>Mach <em>mit.</em></h1>
+  <section class="kopfbereich">
+    <div class="container kopfbereich-raster">
+      <div>
+        <h1>Mach mit</h1>
         <p>Eine Akademie entsteht aus dem, was alle mitbringen. Das gilt für die Woche selbst und für alles, was sie möglich macht. Hier findest du die Wege hinein.</p>
-        <a class="inline-link" href={`mailto:${kontakt}`}>Schreib uns <span aria-hidden="true">↗</span></a>
+        <a class="textlink" href={`mailto:${kontakt}`}>Schreib uns</a>
       </div>
-      <Druckmotiv />
-    </section>
-    <div class="verein-text">
-      <section id="teilnehmen" aria-labelledby="teilnehmen-titel">
+      <Kreise />
+    </div>
+  </section>
+
+  <section id="teilnehmen" class="band" aria-labelledby="teilnehmen-titel">
+    <div class="container seitlich">
+      <Bogen text="teilnehmen" form="kreis" groesse={58} class="bogen-gross bogen-violett" />
+      <div>
         <h2 id="teilnehmen-titel">Teilnehmen</h2>
-        <div>
-          <p>Jede Akademie hat ihr eigenes Anmeldeportal. Dort meldest du dich an und schlägst einen eigenen Programmbeitrag vor: einen Workshop, einen Abendvortrag oder eine Exkursion. Aus diesen Vorschlägen stellt das Orgateam das Programm der Woche zusammen.</p>
+        <p>Jede Akademie hat ihr eigenes Anmeldeportal. Dort meldest du dich an und schlägst einen eigenen Programmbeitrag vor: einen Workshop, einen Abendvortrag oder eine Exkursion. Aus diesen Vorschlägen stellt das Orgateam das Programm der Woche zusammen.</p>
           <p>Ein typischer Tag beginnt mit dem gemeinsamen Frühstück. Vormittags laufen die Workshops, der Nachmittag bleibt oft frei für Spaziergänge, Gespräche und spontane Angebote. Nach dem Abendessen kommen alle im Plenum zusammen, danach gibt es Vorträge, Tanz, Spiele oder einfach Zeit miteinander.</p>
           <p>Unterkunft und Vollverpflegung sind im Teilnahmebeitrag enthalten. Ob Kinder mitkommen können und was die Woche kostet, steht beim jeweiligen Format.</p>
-          <a class="inline-link" href={`${startseite}#termine`}>Zu den kommenden Terminen <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
-      <section id="mitarbeiten" aria-labelledby="mitarbeiten-titel">
-        <h2 id="mitarbeiten-titel">Im Verein mitarbeiten</h2>
-        <div>
-          <p>Der Verein arbeitet ehrenamtlich in kleinen Themenkreisen. In jedem Kreis kümmern sich ein paar Menschen um ein Thema und treffen sich so oft, wie es die Aufgabe braucht. Du kannst in einen Kreis hineinschnuppern, ohne dich gleich festzulegen.</p>
+          <a class="textlink" href={`${startseite}#termine`}>Zu den kommenden Terminen</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="mitarbeiten" class="band band-nacht" aria-labelledby="mitarbeiten-titel">
+    <div class="container">
+      <h2 id="mitarbeiten-titel">Im Verein mitarbeiten</h2>
+      <p>Der Verein arbeitet ehrenamtlich in kleinen Themenkreisen. In jedem Kreis kümmern sich ein paar Menschen um ein Thema und treffen sich so oft, wie es die Aufgabe braucht. Du kannst in einen Kreis hineinschnuppern, ohne dich gleich festzulegen.</p>
           <ul class="themenkreise">
             {themenkreise.map(([name, text]) => <li><strong>{name}</strong><span>{text}</span></li>)}
           </ul>
           <p>Für die Mitarbeit musst du kein Mitglied sein. Schreib uns, wofür du dich interessierst. Wir bringen dich mit den Menschen im passenden Kreis zusammen.</p>
-          <a class="inline-link" href={mail('Ich möchte im Verein mitarbeiten')}>Interesse melden <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-      <section id="organisieren" aria-labelledby="organisieren-titel">
+          <a class="textlink" href={mail('Ich möchte im Verein mitarbeiten')}>Interesse melden</a>
+    </div>
+  </section>
+
+  <section id="organisieren" class="band band-papier" aria-labelledby="organisieren-titel">
+    <div class="container seitlich">
+      <Bogen text="orgateam" form="kreis" groesse={64} class="bogen-gross bogen-gruen" />
+      <div>
         <h2 id="organisieren-titel">Eine Akademie organisieren</h2>
-        <div>
-          <p>Du hast eine Idee für eine Akademie oder möchtest ein bestehendes Format weiterführen? Dann kann der Verein Träger werden. Er übernimmt die rechtliche Verantwortung, Versicherung und Zahlungsabwicklung. Dein Orgateam bekommt ein Anmeldeportal, Dateiablage, E-Mail-Adressen und Videokonferenzen.</p>
+        <p>Du hast eine Idee für eine Akademie oder möchtest ein bestehendes Format weiterführen? Dann kann der Verein Träger werden. Er übernimmt die rechtliche Verantwortung, Versicherung und Zahlungsabwicklung. Dein Orgateam bekommt ein Anmeldeportal, Dateiablage, E-Mail-Adressen und Videokonferenzen.</p>
           <p>Eine erfahrene Pat:in begleitet euch von der ersten Idee bis zur Abrechnung. Dazu kommen die Erfahrungen früherer Orgateams: Zeitpläne, Kalkulationen, Checklisten und was beim letzten Mal gut oder schlecht lief.</p>
           <p>Uns ist wichtig, dass eine Akademie offen für alle ist, die Teil davon sein wollen. Einschränkungen sind möglich, wenn sie begründet sind und zum Format passen.</p>
-          <a class="inline-link" href={mail('Idee für eine Akademie')}>Idee vorstellen <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-      <section id="mitglied" aria-labelledby="mitglied-titel">
-        <h2 id="mitglied-titel">Mitglied werden</h2>
-        <div>
-          <p>Mitglied werden kann jede volljährige Person. Als Mitglied stimmst du in der Mitgliederversammlung über die Richtung des Vereins ab und kannst in den Vorstand gewählt werden. Für die Teilnahme an einer Akademie brauchst du keine Mitgliedschaft.</p>
-          <p>Schick dem Vorstand eine kurze E-Mail mit deinem Namen, deiner Postanschrift und dem Wunsch, Mitglied zu werden. Der Vorstand entscheidet über die Aufnahme und meldet sich bei dir. Der Mitgliedsbeitrag beträgt 10 Euro im Jahr.</p>
-          <a class="inline-link" href={mail('Mitgliedsantrag')}>Mitgliedschaft beantragen <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
+          <a class="textlink" href={mail('Idee für eine Akademie')}>Idee vorstellen</a>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section id="mitglied" class="band" aria-labelledby="mitglied-titel">
+    <div class="container schmal">
+      <h2 id="mitglied-titel">Mitglied werden</h2>
+      <p>Mitglied werden kann jede volljährige Person. Als Mitglied stimmst du in der Mitgliederversammlung über die Richtung des Vereins ab und kannst in den Vorstand gewählt werden. Für die Teilnahme an einer Akademie brauchst du keine Mitgliedschaft.</p>
+          <p>Schick dem Vorstand eine kurze E-Mail mit deinem Namen, deiner Postanschrift und dem Wunsch, Mitglied zu werden. Der Vorstand entscheidet über die Aufnahme und meldet sich bei dir. Der Mitgliedsbeitrag beträgt 10 Euro im Jahr.</p>
+          <a class="textlink" href={mail('Mitgliedsantrag')}>Mitgliedschaft beantragen</a>
+    </div>
+  </section>
 </Seite>
