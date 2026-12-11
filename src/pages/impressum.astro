@@ -2,7 +2,7 @@
 import Seite from '../components/Seite.astro';
 import { impressum } from '../lib/wege';
 ---
-<Seite titel="Impressum – Akademien für Alle e.V." beschreibung="Anschrift, Vertretung und Registereintrag des Vereins Akademien für Alle e.V.">
+<Seite titel="Impressum und Datenschutz – Akademien für Alle e.V." beschreibung="Anschrift, Vertretung, Registereintrag und Datenschutzhinweise des Vereins Akademien für Alle e.V.">
   <article class="container section">
     <h1>Impressum</h1>
     <section aria-labelledby="angaben-gem-5-ddg">
@@ -20,6 +20,12 @@ import { impressum } from '../lib/wege';
       <h2 id="verbraucherstreitbeilegung-universalschlichtungsstelle">Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
       <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
     </section>
+    <section aria-labelledby="datenschutz" class="datenschutz">
+      <h2 id="datenschutz">Datenschutz</h2>
+      <p>Verantwortlich ist der oben genannte Verein. Beim Aufruf der Website verarbeitet der Server technisch notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser), um die Seiten auszuliefern und sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO). Sie werden nur so lange gespeichert, wie es dafür nötig ist, und nur an unseren Hosting-Dienstleister als Auftragsverarbeiter weitergegeben. Wir setzen keine Cookies, kein Tracking und keine Inhalte von Dritten ein.</p>
+      <p>Wenn du uns schreibst, nutzen wir deine Angaben nur für deine Anfrage (Art. 6 Abs. 1 lit. b und f DSGVO) und löschen sie, sobald sie dafür nicht mehr gebraucht werden und keine Aufbewahrungspflicht besteht.</p>
+      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15–20 DSGVO). <strong>Du kannst der Verarbeitung aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO).</strong> Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, etwa beim Bayerischen Landesamt für Datenschutzaufsicht.</p>
+    </section>
   </article>
 </Seite>
 
@@ -30,4 +36,5 @@ import { impressum } from '../lib/wege';
   dd { margin: .4rem 0 1.5rem; }
   img { display: block; max-width: 100%; height: auto; }
   p { max-width: 65ch; }
+  .datenschutz p { font-size: .9rem; margin: 0 0 .6rem; }
 </style>

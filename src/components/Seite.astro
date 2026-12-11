@@ -45,7 +45,7 @@ const aktuell = (weg: string) => Astro.url.pathname === weg ? 'page' : undefined
           <nav aria-label="Fußnavigation">
             <a href={vereinsseite}>Über den Verein</a>
             <a href={mitmachen}>Mitmachen</a>
-            <a href={impressum} aria-current={aktuell(impressum)}>Impressum</a>
+            <a href={impressum} aria-current={aktuell(impressum)}>Impressum &amp; Datenschutz</a>
           </nav>
         </div>
       </div>
