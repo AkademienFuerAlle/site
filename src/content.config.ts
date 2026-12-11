@@ -12,8 +12,8 @@ const akademien = defineCollection({
     zielgruppe: text,
     veranstalter: text,
     website: website.optional(),
-    // MOCKUP: feste Erkennungsfarbe je Akademie für Punkte und Farbschein
-    farbe: z.enum(['tuerkis', 'lila', 'gelb', 'orange', 'violett']).default('tuerkis'),
+    // feste Erkennungsfarbe je Akademie für die Punkte in Listen und auf der Akademieseite
+    farbe: z.enum(['tuerkis', 'lila', 'gelb', 'minze', 'violett']).default('tuerkis'),
   }),
 });
 

@@ -1,0 +1,23 @@
+---
+// Thema "Organisieren": derselbe Abschnitt auf der Mitmachen- und der Vereinsseite.
+// Nur Überschrift und Sprungziel unterscheiden sich; der Text steht in Traegerschaft.astro.
+// Helles Pfirsich, der animierte Ring sitzt auf einer orangen Scheibe.
+import Bogen from './Bogen.astro';
+import Traegerring from './Traegerring.astro';
+import Traegerschaft from './Traegerschaft.astro';
+
+interface Props { titel: string; titelId: string; id?: string; }
+const { titel, titelId, id } = Astro.props;
+---
+<section id={id} class="band thema-orga" aria-labelledby={titelId}>
+  <div class="container seitlich">
+    <div>
+      <Bogen text="gestaltung" form="kreis" groesse={60} class="bogen-gross" />
+      <Traegerring id={`${titelId}-ring`} scheibe />
+    </div>
+    <div>
+      <h2 id={titelId}>{titel}</h2>
+      <Traegerschaft />
+    </div>
+  </div>
+</section>

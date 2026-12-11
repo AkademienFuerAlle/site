@@ -1,13 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import Seite from '../components/Seite.astro';
 import Bogen from '../components/Bogen.astro';
 import Kreise from '../components/Kreise.astro';
 import Schwung from '../components/Schwung.astro';
-import Traegerring from '../components/Traegerring.astro';
-import { akademieseite, mitmachen } from '../lib/wege';
+import OrgaAbschnitt from '../components/OrgaAbschnitt.astro';
+import { mitmachen } from '../lib/wege';
 
-// MOCKUP: jede Kernidee bekommt ihre eigene Schriftform wie im Branding-Entwurf
+// Jede Kernidee bekommt ihre eigene Schriftform wie im Branding-Entwurf
 const werte = [
   ['Ein geschützter Raum', 'ring', ['safe space · safe space · '], 'Wir schaffen einen Rahmen, in dem Vertrauen, Ehrlichkeit und auch Verletzlichkeit Platz haben.'],
   ['Viele Perspektiven', 'linse', ['unterschiedliche', 'perspektiven'], 'Wir lernen Menschen mit anderen Hintergründen kennen und begegnen ihren Sichtweisen mit Wertschätzung.'],
@@ -16,9 +15,6 @@ const werte = [
   ['Spaß', 'spirale', ['spaßspaßspaß|spaßspaß|spaßspaß|spaß|spaß|spaß'], 'Albernheit und kleine Abenteuer gehören dazu.'],
   ['Raus aus dem Alltag', 'huegel', ['raus|kom|men'], 'Eine Akademie bietet Momente der Ruhe und Momente voller Energie.'],
 ] as const;
-
-const eigeneFormate = (await getCollection('akademien', a => a.data.veranstalter === 'Akademien für Alle e.V.'))
-  .sort((a, b) => a.data.name.localeCompare(b.data.name, 'de'));
 ---
 <Seite titel="Über den Verein – Akademien für Alle e.V." beschreibung="Wie der ehrenamtliche Verein Akademien möglich macht und welche Unterstützung Organisationsteams bekommen.">
   <section class="kopfbereich">
@@ -31,10 +27,9 @@ const eigeneFormate = (await getCollection('akademien', a => a.data.veranstalter
     </div>
   </section>
 
-  <section class="band band-nacht mit-glut" aria-labelledby="akademie-titel">
-    <span class="glut glut-minze" style="--g:44rem;--o:.35;left:-18rem;bottom:-24rem" aria-hidden="true"></span>
+  <section class="band band-nacht thema-akademien" aria-labelledby="akademie-titel">
     <div class="container seitlich">
-      <Bogen text="resonanzräume" form="kreis" groesse={52} class="bogen-gross bogen-lila" />
+      <Bogen text="resonanzräume" form="kreis" groesse={52} class="bogen-gross bogen-tuerkis" />
       <div>
         <h2 id="akademie-titel">Was eine Akademie ausmacht</h2>
         <p>Am Vormittag zeigt dir jemand etwas aus einem Fach, mit dem du bisher kaum zu tun hattest. Am Nachmittag ergibt sich beim Spazierengehen ein Gespräch, für das im Alltag selten Zeit bleibt. Am Abend ist Platz für einen Vortrag, ein Spiel oder einfach Ruhe.</p>
@@ -59,25 +54,9 @@ const eigeneFormate = (await getCollection('akademien', a => a.data.veranstalter
     </div>
   </section>
 
-  <section class="band band-violett" aria-labelledby="unterstuetzung-titel">
-    <div class="container seitlich">
-      <div>
-        <Bogen text="gestaltung" form="kreis" groesse={60} class="bogen-gross bogen-tuerkis" />
-        <Traegerring />
-      </div>
-      <div>
-        <h2 id="unterstuetzung-titel">Wie wir Orgateams unterstützen</h2>
-        <p>Bei den Akademien in unserer Trägerschaft übernimmt der Verein die rechtliche Verantwortung, kümmert sich um Versicherung und Zahlungsabwicklung und unterstützt die Finanzplanung. Orgateams bekommen außerdem ein Anmeldeportal, Dateiablage, E-Mail-Adressen und Videokonferenzen. So kann das Orgateam seine Energie ins Programm und in die Menschen vor Ort stecken.</p>
-        <p>Jedes Team hat eine erfahrene Person als Pat:in an seiner Seite. Wer zum ersten Mal eine Akademie organisiert, kann Fragen stellen und auf die Erfahrungen früherer Teams zurückgreifen. Was ein Team lernt, halten wir fest, damit das nächste nicht von vorn anfangen muss. Über Inhalt und Atmosphäre entscheidet das jeweilige Orgateam gemeinsam mit den Teilnehmenden.</p>
-        <p>Zu unseren Akademien gehören</p>
-        <ul class="eigene-formate">
-          {eigeneFormate.map(a => <li><a href={akademieseite(a.id)}>{a.data.name}</a></li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
+  <OrgaAbschnitt titel="Wie wir Orgateams unterstützen" titelId="unterstuetzung-titel" />
 
-  <section class="band band-papier mit-glut" aria-labelledby="woher-titel">
+  <section class="band band-papier mit-glut thema-verein" aria-labelledby="woher-titel">
     <span class="vollkreis" style="--g:24rem;right:-9rem;top:-6rem" aria-hidden="true"></span>
     <div class="container schmal">
       <h2 id="woher-titel">Woher wir kommen</h2>
@@ -86,7 +65,7 @@ const eigeneFormate = (await getCollection('akademien', a => a.data.veranstalter
     </div>
   </section>
 
-  <section class="band" aria-labelledby="wer-titel">
+  <section class="band band-papier thema-verein" aria-labelledby="wer-titel">
     <div class="container schmal">
       <h2 id="wer-titel">Wer mitmachen kann</h2>
       <p>Unser Verein lebt von ehrenamtlichem Engagement und steht allen offen, die sich einbringen möchten. Du kannst in einem Themenkreis mitarbeiten, eine eigene Akademie organisieren oder Mitglied werden. Für die einzelnen Akademien findest du die Zielgruppe direkt beim jeweiligen Format.</p><a class="textlink" href={mitmachen}>So machst du mit</a>

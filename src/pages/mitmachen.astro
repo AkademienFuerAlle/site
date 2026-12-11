@@ -2,6 +2,7 @@
 import Seite from '../components/Seite.astro';
 import Kreise from '../components/Kreise.astro';
 import Bogen from '../components/Bogen.astro';
+import OrgaAbschnitt from '../components/OrgaAbschnitt.astro';
 import { kontakt, startseite } from '../lib/wege';
 
 const mail = (betreff: string) => `mailto:${kontakt}?subject=${encodeURIComponent(betreff)}`;
@@ -30,10 +31,10 @@ const themenkreise = [
     </div>
   </section>
 
-  <section id="teilnehmen" class="band mit-glut" aria-labelledby="teilnehmen-titel">
-    <span class="glut glut-minze" style="--g:40rem;--o:.5;left:-16rem;bottom:-20rem" aria-hidden="true"></span>
+  <!-- Thema Akademien: dunkel, türkise Überschriften -->
+  <section id="teilnehmen" class="band band-nacht thema-akademien" aria-labelledby="teilnehmen-titel">
     <div class="container seitlich">
-      <Bogen text="teilnehmen" form="kreis" groesse={58} class="bogen-gross bogen-violett" />
+      <Bogen text="teilnehmen" form="kreis" groesse={58} class="bogen-gross bogen-tuerkis" />
       <div>
         <h2 id="teilnehmen-titel">Teilnehmen</h2>
         <p>Jede Akademie hat ihr eigenes Anmeldeportal. Dort meldest du dich an und schlägst einen eigenen Programmbeitrag vor: einen Workshop, einen Abendvortrag oder eine Exkursion. Aus diesen Vorschlägen stellt das Orgateam das Programm der Woche zusammen.</p>
@@ -44,8 +45,9 @@ const themenkreise = [
     </div>
   </section>
 
-  <section id="mitarbeiten" class="band band-nacht mit-glut" aria-labelledby="mitarbeiten-titel">
-    <span class="glut glut-lila" style="--g:40rem;--o:.3;right:-14rem;top:-16rem" aria-hidden="true"></span>
+  <!-- Thema Verein: hell mit gelbem Kreis; Mitarbeiten und Mitglied werden bilden einen Block -->
+  <section id="mitarbeiten" class="band band-papier mit-glut thema-verein" aria-labelledby="mitarbeiten-titel">
+    <span class="vollkreis" style="--g:24rem;right:-9rem;top:-8rem" aria-hidden="true"></span>
     <div class="container">
       <h2 id="mitarbeiten-titel">Im Verein mitarbeiten</h2>
       <p>Der Verein arbeitet ehrenamtlich in kleinen Themenkreisen. In jedem Kreis kümmern sich ein paar Menschen um ein Thema und treffen sich so oft, wie es die Aufgabe braucht. Du kannst in einen Kreis hineinschnuppern, ohne dich gleich festzulegen.</p>
@@ -57,21 +59,8 @@ const themenkreise = [
     </div>
   </section>
 
-  <section id="organisieren" class="band band-papier mit-glut" aria-labelledby="organisieren-titel">
-    <span class="vollkreis" style="--g:26rem;left:-10rem;bottom:-12rem" aria-hidden="true"></span>
-    <div class="container seitlich">
-      <Bogen text="orgateam" form="kreis" groesse={64} class="bogen-gross bogen-gruen" />
-      <div>
-        <h2 id="organisieren-titel">Eine Akademie organisieren</h2>
-        <p>Du hast eine Idee für eine Akademie oder möchtest ein bestehendes Format weiterführen? Dann kann der Verein Träger werden. Er übernimmt die rechtliche Verantwortung, Versicherung und Zahlungsabwicklung. Dein Orgateam bekommt ein Anmeldeportal, Dateiablage, E-Mail-Adressen und Videokonferenzen.</p>
-          <p>Eine erfahrene Pat:in begleitet euch von der ersten Idee bis zur Abrechnung. Dazu kommen die Erfahrungen früherer Orgateams: Zeitpläne, Kalkulationen, Checklisten und was beim letzten Mal gut oder schlecht lief.</p>
-          <p>Uns ist wichtig, dass eine Akademie offen für alle ist, die Teil davon sein wollen. Einschränkungen sind möglich, wenn sie begründet sind und zum Format passen.</p>
-          <a class="textlink" href={mail('Idee für eine Akademie')}>Idee vorstellen</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="mitglied" class="band" aria-labelledby="mitglied-titel">
+  <section id="mitglied" class="band band-papier mit-glut thema-verein" aria-labelledby="mitglied-titel">
+    <span class="vollkreis" style="--g:20rem;left:-8rem;bottom:-9rem" aria-hidden="true"></span>
     <div class="container schmal">
       <h2 id="mitglied-titel">Mitglied werden</h2>
       <p>Mitglied werden kann jede volljährige Person. Als Mitglied stimmst du in der Mitgliederversammlung über die Richtung des Vereins ab und kannst in den Vorstand gewählt werden. Für die Teilnahme an einer Akademie brauchst du keine Mitgliedschaft.</p>
@@ -79,4 +68,7 @@ const themenkreise = [
           <a class="textlink" href={mail('Mitgliedsantrag')}>Mitgliedschaft beantragen</a>
     </div>
   </section>
+
+  <!-- Thema Organisieren: derselbe Abschnitt wie auf der Vereinsseite -->
+  <OrgaAbschnitt id="organisieren" titel="Eine Akademie organisieren" titelId="organisieren-titel" />
 </Seite>

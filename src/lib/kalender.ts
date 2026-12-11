@@ -18,15 +18,23 @@ export async function kalender() {
   for (const { id, data } of ausgaben) {
     if (!nachId.has(data.akademie.id)) throw new Error(`${id}: Unbekannte Akademie ${data.akademie.id}`);
   }
-  const termine = ausgaben.map(e => e.data)
-    .filter((e): e is Termin => e.status === 'fest' && e.ende >= heute)
+  const feste = ausgaben.map(e => e.data).filter((e): e is Termin => e.status === 'fest');
+  const termine = feste.filter(e => e.ende >= heute)
     .sort((a, b) => a.beginn.localeCompare(b.beginn))
+    .map(termin => ({ termin, akademie: nachId.get(termin.akademie.id)! }));
+  // Vergangene Ausgaben, die jüngste zuerst
+  const vergangene = feste.filter(e => e.ende < heute)
+    .sort((a, b) => b.beginn.localeCompare(a.beginn))
     .map(termin => ({ termin, akademie: nachId.get(termin.akademie.id)! }));
   const formate = akademien.sort((a, b) => a.data.name.localeCompare(b.data.name, 'de')).map(akademie => {
     const verschoben = ausgaben.map(e => e.data).filter((e): e is Verschiebung =>
       e.status === 'verschoben' && e.akademie.id === akademie.id && e.jahr >= Number(heute.slice(0, 4))
     );
-    return { akademie, verschoben, geplant: termine.filter(e => e.akademie.id === akademie.id) };
+    return {
+      akademie, verschoben,
+      geplant: termine.filter(e => e.akademie.id === akademie.id),
+      vergangen: vergangene.filter(e => e.akademie.id === akademie.id),
+    };
   });
-  return { termine, formate };
+  return { termine, vergangene, formate };
 }

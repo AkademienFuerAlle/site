@@ -1,9 +1,11 @@
 ---
-// MOCKUP: Rechtsträgerschaft, Finanzabwicklung und Patensystem kommen nacheinander von außen,
+// Rechtsträgerschaft, Finanzabwicklung und Patensystem kommen nacheinander von außen,
 // laufen auf einer Spirale in den Kreis und bleiben an ihrem Platz stehen. Dann gehen zwei,
 // eine bleibt, und die beiden kommen wieder. Welche bleibt, wechselt jede Runde.
 // Ohne JavaScript oder bei reduzierter Bewegung steht der Kreis einfach still.
-const M = 240;            // Mittelpunkt in der viewBox 0 0 480 480
+interface Props { id?: string; scheibe?: boolean; }
+const { id: ringId = 'traegerring', scheibe = false } = Astro.props;
+const M = 240;           // Mittelpunkt in der viewBox 0 0 480 480
 const R = 140;            // Radius des fertigen Kreises
 const DREHUNG = 200;      // so viele Grad läuft die Spirale um den Kreis
 const SPANNE = 95;        // Bogen je Wort, dazwischen 25° Luft
@@ -33,10 +35,11 @@ const woerter = [
   const zahl = (p: number[]) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
   const d = `M ${hinein.map(zahl).join(' L ')} A ${R} ${R} 0 0 1 ${zahl(hinaus[0])} L ${hinaus.slice(1).map(zahl).join(' L ')}`;
   const vorlauf = laenge(hinein);
-  return { text, abstand, id: `traegerring-${i}`, d, ruhe: vorlauf + bogen / 2, gesamt: vorlauf + bogen + laenge(hinaus) };
+  return { text, abstand, id: `${ringId}-${i}`, d, ruhe: vorlauf + bogen / 2, gesamt: vorlauf + bogen + laenge(hinaus) };
 });
 ---
 <svg class="traegerring" viewBox="0 0 480 480" aria-hidden="true">
+  {scheibe && <circle class="tr-scheibe" cx={M} cy={M} r={R + 30} />}
   {woerter.map(w => <path id={w.id} d={w.d} fill="none" />)}
   {woerter.map(w => (
     <text font-size="20" text-anchor="middle" style={`letter-spacing:${w.abstand}em`}>
@@ -50,8 +53,8 @@ const woerter = [
 <script>
   // Ablauf als feste Zeitleiste: Aus der vergangenen Zeit ergibt sich, wo jedes Wort steht.
   // Zum Prüfen lässt sich ein Zeitpunkt einfrieren, etwa /verein/?ringzeit=9000
-  const ring = document.querySelector<SVGSVGElement>('.traegerring');
-  if (ring && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const ringe = matchMedia('(prefers-reduced-motion: reduce)').matches ? [] : document.querySelectorAll<SVGSVGElement>('.traegerring');
+  for (const ring of ringe) {
     const woerter = [...ring.querySelectorAll<SVGTextPathElement>('textPath')].map(tp => {
       const breite = (tp.parentNode as SVGTextElement).getComputedTextLength();
       return { tp, vorher: -breite / 2 - 4, ruhe: Number(tp.dataset.ruhe), nachher: Number(tp.dataset.gesamt) + breite / 2 + 4 };

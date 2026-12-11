@@ -1,0 +1,18 @@
+---
+// Was der Verein Orgateams bietet. Steht auf der Mitmachen-Seite ("Eine Akademie organisieren")
+// und auf der Vereinsseite ("Wie wir Orgateams unterstützen"). Änderungen hier gelten für beide.
+import { getCollection } from 'astro:content';
+import { akademieseite, kontakt } from '../lib/wege';
+
+const eigeneFormate = (await getCollection('akademien', a => a.data.veranstalter === 'Akademien für Alle e.V.'))
+  .sort((a, b) => a.data.name.localeCompare(b.data.name, 'de'));
+const idee = `mailto:${kontakt}?subject=${encodeURIComponent('Idee für eine Akademie')}`;
+---
+<p>Du hast eine Idee für eine Akademie oder möchtest ein bestehendes Format weiterführen? Dann kann der Verein Träger werden. Er übernimmt die rechtliche Verantwortung, kümmert sich um Versicherung und Zahlungsabwicklung und unterstützt die Finanzplanung. Dein Orgateam bekommt außerdem ein Anmeldeportal, Dateiablage, E-Mail-Adressen und Videokonferenzen. So kann es seine Energie ins Programm und in die Menschen vor Ort stecken.</p>
+<p>Eine erfahrene Pat:in begleitet euch von der ersten Idee bis zur Abrechnung. Wer zum ersten Mal eine Akademie organisiert, kann Fragen stellen und auf die Erfahrungen früherer Teams zurückgreifen: Zeitpläne, Kalkulationen, Checklisten und was beim letzten Mal gut oder schlecht lief. Was ein Team lernt, halten wir fest, damit das nächste nicht von vorn anfangen muss.</p>
+<p>Über Inhalt und Atmosphäre entscheidet das Orgateam gemeinsam mit den Teilnehmenden. Uns ist wichtig, dass eine Akademie offen für alle ist, die Teil davon sein wollen. Einschränkungen sind möglich, wenn sie begründet sind und zum Format passen.</p>
+<p>Zu unseren Akademien gehören</p>
+<ul class="eigene-formate">
+  {eigeneFormate.map(a => <li><a href={akademieseite(a.id)}>{a.data.name}</a></li>)}
+</ul>
+<a class="textlink" href={idee}>Idee vorstellen</a>

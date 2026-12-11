@@ -7,7 +7,7 @@ import MachMit from '../components/MachMit.astro';
 import { kalender, zeitraum } from '../lib/kalender';
 import { akademieseite, vereinsseite } from '../lib/wege';
 
-const { termine, formate } = await kalender();
+const { termine, vergangene, formate } = await kalender();
 ---
 <Seite titel="Akademien für Alle e.V. – Akademien und Termine" beschreibung="Entdecke die kommenden Akademien verschiedener Veranstalter und lerne den Verein Akademien für Alle e.V. kennen.">
   <section class="start" aria-labelledby="titel">
@@ -43,10 +43,28 @@ const { termine, formate } = await kalender();
           ))}
         </ul>
       ) : <p>Zurzeit sind keine kommenden Termine bestätigt.</p>}
+
+      {vergangene.length > 0 && (
+        <div class="vergangen">
+          <h3>Vergangene Akademien</h3>
+          <ul>
+            {vergangene.slice(0, 6).map(({ termin, akademie }) => (
+              <li>
+                <a href={akademieseite(akademie.id)}>
+                  <span class:list={['punkt', 'punkt-ring', akademie.data.farbe]} aria-hidden="true"></span>
+                  <span class="vergangen-zeit">{zeitraum(termin)}</span>
+                  <span class="vergangen-name">{akademie.data.name}</span>
+                  <span class="vergangen-ort">{termin.ort}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 
-  <section id="akademien" class="band band-nacht" aria-labelledby="akademietitel">
+  <section id="akademien" class="band band-nacht thema-akademien" aria-labelledby="akademietitel">
     <div class="container">
       <Bogen text="alle akademien" class="bogen-titel" />
       <h2 id="akademietitel" class="nur-vorlesen">Alle Akademien</h2>
@@ -65,5 +83,5 @@ const { termine, formate } = await kalender();
     </div>
   </section>
 
-  <MachMit variante="bogen" />
+  <MachMit />
 </Seite>

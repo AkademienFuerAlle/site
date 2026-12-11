@@ -69,6 +69,7 @@ just preview
 | Regeln für die Daten | `src/content.config.ts` |
 | Einführung und Vereinsgeschichte | `src/pages/index.astro` und `src/pages/verein.astro` |
 | Teilnehmen, Mitarbeit, Themenkreise und Mitgliedschaft | `src/pages/mitmachen.astro` |
+| Unterstützung für Orgateams, erscheint auf der Mitmachen- und der Vereinsseite | `src/components/Traegerschaft.astro` |
 
 Lokale Arbeitsunterlagen wie das Soul Document liegen im gitignorierten Ordner `references/`. Zum Bauen der Website reichen die Dateien aus dem Repository.
 

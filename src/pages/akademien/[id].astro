@@ -1,5 +1,5 @@
 ---
-// MOCKUP: eine eigene Seite je Akademie, erzeugt aus src/content/akademien/<id>.json.
+// Eine eigene Seite je Akademie, erzeugt aus src/content/akademien/<id>.json.
 // Alles Wichtige (Beschreibung, Termin, Ort, Portal) steht im farbigen Kopf.
 import { getCollection } from 'astro:content';
 import Seite from '../../components/Seite.astro';
@@ -13,15 +13,14 @@ export async function getStaticPaths() {
 
 const { formate } = await kalender();
 const i = formate.findIndex(f => f.akademie.id === Astro.params.id);
-const { akademie: { data }, geplant, verschoben } = formate[i];
+const { akademie: { data }, geplant, verschoben, vergangen } = formate[i];
 // Kurze Namen sitzen auf einem Bogen, lange laufen um den Kreis.
 const kurz = data.name.length < 12;
 const groesse = kurz ? Math.min(72, Math.floor(260 / (data.name.length * 0.62))) : Math.min(56, Math.floor(540 / (data.name.length * 0.66)));
 const portal = data.website && !geplant.some(({ termin }) => termin.website) ? data.website : undefined;
 ---
 <Seite titel={`${data.name} – Akademien für Alle e.V.`} beschreibung={data.beschreibung}>
-  <section class="band band-nacht mit-glut akademie-kopf" aria-labelledby="akademie-name">
-    <span class:list={['glut', `glut-${data.farbe}`]} style="--g:46rem;--o:.42;left:-14rem;bottom:-24rem" aria-hidden="true"></span>
+  <section class="band band-nacht thema-akademien akademie-kopf" aria-labelledby="akademie-name">
     <div class="container seitlich">
       <Bogen text={data.name.toLowerCase()} form={kurz ? 'bogen' : 'kreis'} groesse={groesse} class="bogen-gross" />
       <div>
@@ -56,6 +55,15 @@ const portal = data.website && !geplant.some(({ termin }) => termin.website) ? d
           )}
         </div>
         {portal && <a class="textlink akademie-portal" href={portal}>Zum Akademieportal</a>}
+
+        {vergangen.length > 0 && (
+          <div class="akademie-bisher">
+            <h2>Bisherige Ausgaben</h2>
+            <ul>
+              {vergangen.map(({ termin }) => <li>{zeitraum(termin)} · {termin.ort}</li>)}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   </section>
