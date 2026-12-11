@@ -2,6 +2,10 @@
 
 Statische Astro-Website mit einem Kalender für Akademien verschiedener Veranstalter. Alle zum Bauen nötigen Inhalte liegen in diesem Repository.
 
+## Änderungen einbringen: immer per Pull Request
+
+**Nicht direkt auf `main` committen.** Lege für jede Änderung einen eigenen Branch an, öffne einen Pull Request gegen `main` und warte, bis die CI grün ist. Gemergt wird nach einem Review. Das gilt auch für Änderungen mit KI-Assistenten. Die genauen Regeln stehen in [AGENTS.md](AGENTS.md); Claude Code liest sie über `CLAUDE.md` automatisch.
+
 ## Lokal starten
 
 Du kannst einen Termin oder Text auf deinem Rechner ändern und das Ergebnis direkt im Browser ansehen. Die Vorschau ist nur auf deinem Rechner sichtbar. Für den ersten Start brauchst du eine Internetverbindung.
