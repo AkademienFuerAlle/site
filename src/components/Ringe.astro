@@ -1,9 +1,23 @@
 ---
-// Feine, leicht versetzte Kreislinien aus dem Branding-Entwurf.
+// Kreislinien als "Fass" wie im ersten Entwurf: gleich große, leicht versetzte Kreise, die sich
+// links überkreuzen und nach rechts auffächern. Wie im Branding-Entwurf berühren sie die Schrift nie:
+// Das Logo wirkt wie eine Scheibe vor den Linien, sie laufen kurz vor der Schrift weich aus.
+// Koordinaten wie die Logofläche: 600 × 600, Mittelpunkt (300, 300), Logo-Schrift bis etwa r = 226.
 interface Props { class?: string; }
 const { class: klasse } = Astro.props;
-const ringe = [0, 1, 2, 3, 4, 5, 6].map(i => ({ cx: 300 - i * 22, cy: 300 + i * 6, r: 250 - i * 10 }));
+const ringe = [0, 1, 2, 3, 4, 5, 6].map(i => ({ cx: 290 - i * 26, cy: 300 + i * 7, r: 330 - i * 12 }));
 ---
 <svg class:list={['ringe', klasse]} viewBox="0 0 600 600" aria-hidden="true">
-  {ringe.map(r => <circle {...r} fill="none" stroke="currentColor" stroke-width="2" />)}
+  <defs>
+    <radialGradient id="ringe-loch" cx="300" cy="300" r="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0.88" stop-color="#000" />
+      <stop offset="0.97" stop-color="#fff" />
+    </radialGradient>
+    <mask id="ringe-maske" maskUnits="userSpaceOnUse" x="-600" y="-600" width="1800" height="1800">
+      <rect x="-600" y="-600" width="1800" height="1800" fill="url(#ringe-loch)" />
+    </mask>
+  </defs>
+  <g mask="url(#ringe-maske)">
+    {ringe.map(r => <circle {...r} fill="none" stroke="currentColor" stroke-width="2" />)}
+  </g>
 </svg>

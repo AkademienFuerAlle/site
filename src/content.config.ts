@@ -13,7 +13,7 @@ const akademien = defineCollection({
     veranstalter: text,
     website: website.optional(),
     // feste Erkennungsfarbe je Akademie für die Punkte in Listen und auf der Akademieseite
-    farbe: z.enum(['tuerkis', 'lila', 'gelb', 'minze', 'violett']).default('tuerkis'),
+    farbe: z.enum(['tuerkis', 'lila', 'gelb', 'pink', 'blau']).default('tuerkis'),
   }),
 });
 

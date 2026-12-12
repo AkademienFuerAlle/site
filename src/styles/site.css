@@ -71,14 +71,18 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .bogen-gruen { color: var(--text); }
 
 /* Startseite */
-.start { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem); overflow: hidden; }
+.start { --rand-oben: clamp(2.2rem, 5vw, 4rem); --rand-unten: clamp(2.5rem, 6vw, 4.5rem); position: relative; padding-block: var(--rand-oben) var(--rand-unten); overflow: hidden; }
+/* Die Kreislinien laufen oben und unten weich aus statt hart abzubrechen. */
+.start::before, .start::after { content: ''; position: absolute; left: 0; right: 0; z-index: 2; pointer-events: none; }
+.start::before { top: 0; height: var(--rand-oben); background: linear-gradient(var(--weiss), transparent); }
+.start::after { bottom: 0; height: var(--rand-unten); background: linear-gradient(transparent, var(--weiss)); }
 .start-raster { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .start-bild { position: relative; display: grid; place-items: center; aspect-ratio: 1; container-type: inline-size; }
-.start-ringe { position: absolute; inset: -12% -20% -12% -30%; width: 150%; height: auto; color: var(--text); opacity: .9; }
+.start-ringe { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; overflow: visible; color: var(--text); opacity: .9; }
 .start-logo { position: relative; width: 78%; color: var(--tuerkis); }
 .start-bild h1 {
-  position: absolute; margin: 0; width: 56%; text-align: center;
-  font-size: 7.2cqi; line-height: 1.05; color: var(--text);
+  position: absolute; margin: 0; width: 50%; text-align: center;
+  font-size: 6.6cqi; line-height: 1.05; color: var(--text);
 }
 .start-text p { font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
 
@@ -148,8 +152,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 @media (max-width: 700px) {
   .kopf-leiste { flex-direction: column; align-items: flex-start; padding-block: 1rem; gap: .8rem; }
   .start-raster, .kopfbereich-raster, .seitlich, .formate, .drei, .fuss-raster { grid-template-columns: 1fr; }
-  .start-bild { width: min(420px, 100%); margin-inline: auto; }
-  .kopfbereich .kreise { width: 120px; margin: 0; order: -1; }
+  .start-bild { width: min(420px, 100%); margin-inline: auto; }  .kopfbereich .kreise { width: 120px; margin: 0; order: -1; }
   .bogen-gross { width: min(260px, 80%); margin: 0; }
   .drei .bogen { width: min(280px, 85%); }
   .werte, .themenkreise { grid-template-columns: 1fr; }
@@ -158,7 +161,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .section { padding-block: clamp(2rem, 5vw, 4rem); }
 
 /* ===================== Themen, Akademieseiten, Schwünge und Animation ===================== */
-:root { --orange: #ff9a2e; --minze: #2de8b4; --gelb-blass: #fbf49b; }
+:root { --orange: #ff9a2e; --minze: #2de8b4; --gelb-blass: #fbf49b; --pink: #ff6fae; --blau: #4a7dff; }
 
 /* Farbschein und angeschnittene Kreise aus den "Losen Versuchen" */
 .mit-glut { position: relative; overflow: hidden; isolation: isolate; }
@@ -207,8 +210,8 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .punkt-ring.tuerkis { border-color: var(--tuerkis); }
 .punkt-ring.lila { border-color: var(--lila); }
 .punkt-ring.gelb { border-color: var(--gelb); }
-.punkt-ring.orange { border-color: var(--orange); }
-.punkt-ring.violett { border-color: var(--violett); }
+.punkt-ring.pink { border-color: var(--pink); }
+.punkt-ring.blau { border-color: var(--blau); }
 .akademie-bisher { margin-top: 2.6rem; }
 .akademie-bisher h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--lavendel); margin-bottom: .4rem; }
 .akademie-bisher ul { list-style: none; padding: 0; margin: 0; color: #d9d3f3; }
@@ -229,8 +232,6 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .thema-orga .traegerring .tr-mitte { fill: var(--nacht); }
 .thema-orga .textlink { text-decoration-color: var(--pflaume); }
 .tr-scheibe { fill: var(--orange); }
-.punkt.minze { background: var(--minze); }
-.punkt-ring.minze { border-color: var(--minze); }
 
 /* Wofür wir stehen: jede Kernidee mit eigener Form */
 .werte .schwung { width: 100%; height: 9rem; margin: 0 auto 1.4rem; }
@@ -270,8 +271,8 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .akademie-termin small { display: block; margin-top: .15rem; color: var(--lavendel); font-size: .92rem; }
 .akademie-termin p { margin: .7rem 0 0; }
 .akademie-termin .textlink, .akademie-portal { display: inline-block; margin-top: 1rem; }
-.punkt.orange { background: var(--orange); }
-.punkt.violett { background: var(--violett); }
+.punkt.pink { background: var(--pink); }
+.punkt.blau { background: var(--blau); }
 .glut-gelb { --farbe: var(--gelb); }
 .glut-violett { --farbe: var(--violett); }
 .weitere { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .8rem; }
