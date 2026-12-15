@@ -3,7 +3,8 @@ import '@fontsource/open-sans/latin-400.css';
 import '@fontsource/open-sans/latin-700.css';
 import '../styles/site.css';
 import Logo from './Logo.astro';
-import { impressum, kontakt, mitmachen, startseite, vereinsseite } from '../lib/wege';
+import { impressum, mitmachen, startseite, vereinsseite } from '../lib/wege';
+import Mail from './Mail.astro';
 
 interface Props { titel: string; beschreibung: string; }
 const { titel, beschreibung } = Astro.props;
@@ -41,7 +42,7 @@ const aktuell = (weg: string) => Astro.url.pathname === weg ? 'page' : undefined
         <Logo class="fuss-logo" />
         <div>
           <h2>Kontakt</h2>
-          <p>Akademien für Alle e.V.<br /><a href={`mailto:${kontakt}`}>{kontakt}</a></p>
+          <p>Akademien für Alle e.V.<br /><Mail adresseZeigen /></p>
           <nav aria-label="Fußnavigation">
             <a href={vereinsseite}>Über den Verein</a>
             <a href={mitmachen}>Mitmachen</a>

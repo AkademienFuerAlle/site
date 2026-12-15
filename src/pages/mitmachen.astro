@@ -3,9 +3,9 @@ import Seite from '../components/Seite.astro';
 import Kreise from '../components/Kreise.astro';
 import Bogen from '../components/Bogen.astro';
 import OrgaAbschnitt from '../components/OrgaAbschnitt.astro';
-import { kontakt, startseite } from '../lib/wege';
+import { startseite } from '../lib/wege';
+import Mail from '../components/Mail.astro';
 
-const mail = (betreff: string) => `mailto:${kontakt}?subject=${encodeURIComponent(betreff)}`;
 
 const themenkreise = [
   ['Kinder auf Akademien', 'Wie Eltern mit ihren Kindern dabei sein können.'],
@@ -25,7 +25,7 @@ const themenkreise = [
       <div>
         <h1>Mach mit</h1>
         <p>Eine Akademie entsteht aus dem, was alle mitbringen. Das gilt für die Woche selbst und für alles, was sie möglich macht. Hier findest du die Wege hinein.</p>
-        <a class="textlink" href={`mailto:${kontakt}`}>Schreib uns</a>
+        <Mail class="textlink">Schreib uns</Mail>
       </div>
       <Kreise />
     </div>
@@ -55,7 +55,7 @@ const themenkreise = [
             {themenkreise.map(([name, text]) => <li><strong>{name}</strong><span>{text}</span></li>)}
           </ul>
           <p>Für die Mitarbeit musst du kein Mitglied sein. Schreib uns, wofür du dich interessierst. Wir bringen dich mit den Menschen im passenden Kreis zusammen.</p>
-          <a class="textlink" href={mail('Ich möchte im Verein mitarbeiten')}>Interesse melden</a>
+          <Mail class="textlink" betreff="Ich möchte im Verein mitarbeiten">Interesse melden</Mail>
     </div>
   </section>
 
@@ -65,7 +65,7 @@ const themenkreise = [
       <h2 id="mitglied-titel">Mitglied werden</h2>
       <p>Mitglied werden kann jede volljährige Person. Als Mitglied stimmst du in der Mitgliederversammlung über die Richtung des Vereins ab und kannst in den Vorstand gewählt werden. Für die Teilnahme an einer Akademie brauchst du keine Mitgliedschaft.</p>
           <p>Schick dem Vorstand eine kurze E-Mail mit deinem Namen, deiner Postanschrift und dem Wunsch, Mitglied zu werden. Der Vorstand entscheidet über die Aufnahme und meldet sich bei dir. Der Mitgliedsbeitrag beträgt 10 Euro im Jahr.</p>
-          <a class="textlink" href={mail('Mitgliedsantrag')}>Mitgliedschaft beantragen</a>
+          <Mail class="textlink" betreff="Mitgliedsantrag">Mitgliedschaft beantragen</Mail>
     </div>
   </section>
 

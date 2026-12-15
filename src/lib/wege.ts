@@ -3,4 +3,6 @@ export const vereinsseite = startseite + 'verein/';
 export const mitmachen = startseite + 'mitmachen/';
 export const impressum = startseite + 'impressum/';
 export const akademieseite = (id: string) => startseite + 'akademien/' + id + '/';
-export const kontakt = 'verein@akademie-fuer-alle.de';
+// Kontaktadresse rückwärts geschrieben, damit sie weder im Quelltext noch im
+// HTML im Klartext steht. Links darauf baut die Komponente Mail.astro.
+export const kontaktRueckwaerts = 'ed.ella-reuf-eimedaka@nierev';
