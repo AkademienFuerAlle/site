@@ -1,0 +1,25 @@
+---
+// E-Mail-Link, der die Adresse nicht im Klartext ins HTML schreibt, damit
+// Adresssammler sie nicht finden. Im HTML steht sie rückwärts, ein kleines
+// Skript setzt sie im Browser zusammen. Ohne JavaScript führt der Link zum
+// Impressum, wo die Adresse als Grafik steht.
+import { impressum, kontaktRueckwaerts } from '../lib/wege';
+
+interface Props {
+  betreff?: string;
+  class?: string;
+  /** Die Adresse selbst als Linktext zeigen. */
+  adresseZeigen?: boolean;
+}
+const { betreff, class: klasse, adresseZeigen = false } = Astro.props;
+---
+<a class={klasse} href={impressum} data-mail={kontaktRueckwaerts} data-betreff={betreff} data-zeigen={adresseZeigen ? '' : undefined}><slot>E-Mail-Adresse im Impressum</slot></a>
+
+<script>
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-mail]')) {
+    const adresse = [...(a.dataset.mail ?? '')].reverse().join('');
+    const betreff = a.dataset.betreff;
+    a.href = 'mailto:' + adresse + (betreff ? '?subject=' + encodeURIComponent(betreff) : '');
+    if (a.dataset.zeigen !== undefined) a.textContent = adresse;
+  }
+</script>
