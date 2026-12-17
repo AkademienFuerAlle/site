@@ -83,7 +83,9 @@ Lokale Arbeitsunterlagen wie das Soul Document liegen im gitignorierten Ordner `
 
 **Eine Verschiebung veröffentlichen.** Ersetze den bisherigen Termindatensatz durch einen Datensatz wie `maerft-2028.json`. Er enthält das angekündigte Jahr und die öffentliche Formulierung. Wenn der Termin feststeht, stelle denselben Eintrag auf `fest` um und ergänze die konkreten Daten. Im Kalender erscheint eine bestätigte Ausgabe bis einschließlich ihres letzten Tages in der Zeitzone Europe/Berlin. Die Formatbeschreibung bleibt danach zugänglich.
 
-**Gestaltung.** Farben und Schrift (Open Sans) stehen als Variablen am Anfang von `src/styles/site.css`. Das Logo liegt als Vektor in `public/logo.svg` und übernimmt die Textfarbe seiner Umgebung. Gebogene Schrift erzeugt `src/components/Bogen.astro`.
+**Gestaltung.** Über die Farbkreise unten rechts oder mit `Alt + Umschalt + ← / →` lassen sich auf jeder Seite sieben Designs vergleichen. „Vertraut“ ist voreingestellt. „Original“ zeigt den bisherigen Farbentwurf. Die Auswahl bleibt im lokalen Browserspeicher unter `anfa-design` erhalten. Ohne JavaScript erscheint die Seite in „Vertraut“ ohne Umschalter.
+
+Die Farbpaletten und Dekorationen stehen in `src/styles/designs.css`, die gemeinsamen Regeln und die Schrift (Open Sans) in `src/styles/site.css`. Die Namen und die Vorauswahl legt `src/components/Seite.astro` fest. Den Umschalter enthält `src/components/Designwahl.astro`. Das Logo liegt als Vektor in `public/logo.svg` und übernimmt die Textfarbe seiner Umgebung. Gebogene Schrift erzeugt `src/components/Bogen.astro`.
 
 Änderungen an Inhalten benötigen keine Änderung an den Seitenvorlagen. Prüfe jede Änderung mit `just check` und `just build`. Öffne einen Pull Request zur redaktionellen Freigabe. Hinweise und Korrekturen erreichen die Redaktion über die bestehenden Kanäle.
 
