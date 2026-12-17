@@ -1,0 +1,112 @@
+---
+interface Props { designs: string[]; standard: string }
+const { designs, standard } = Astro.props;
+---
+<button id="design-knopf" hidden popovertarget="designwahl" aria-keyshortcuts="Alt+Shift+ArrowLeft Alt+Shift+ArrowRight">
+  <span class="probe" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="nur-vorlesen">Design wählen, aktuell </span>
+  <span id="design-name" aria-live="polite">{standard}</span>
+</button>
+<div id="designwahl" popover role="group" aria-labelledby="design-titel">
+  <strong id="design-titel">Design wählen</strong>
+  {designs.map(name => (
+    <button value={name} aria-pressed={name === standard}>
+      <span class="probe" data-design={name} aria-hidden="true"><i></i><i></i><i></i></span>
+      {name}
+    </button>
+  ))}
+  <small>Wechseln mit Alt + Umschalt + ← / →</small>
+</div>
+
+<script>
+  const knopf = document.querySelector<HTMLButtonElement>('#design-knopf')!;
+  const name = document.querySelector('#design-name')!;
+  const auswahl = document.querySelector<HTMLElement>('#designwahl')!;
+  const optionen = [...auswahl.querySelectorAll('button')];
+  const seite = document.documentElement;
+
+  function zeigen(design: string) {
+    seite.dataset.design = design;
+    name.textContent = design;
+    for (const option of optionen) {
+      option.setAttribute('aria-pressed', String(option.value === design));
+    }
+  }
+
+  function waehlen(design: string) {
+    zeigen(design);
+    try {
+      localStorage.setItem('anfa-design', design);
+    } catch { /* Auf dieser Seite funktioniert die Auswahl auch ohne Speicher. */ }
+  }
+
+  if ('showPopover' in auswahl) {
+    zeigen(seite.dataset.design!);
+    knopf.hidden = false;
+    for (const option of optionen) {
+      option.addEventListener('click', () => {
+        waehlen(option.value);
+        auswahl.hidePopover();
+        knopf.focus({ preventScroll: true });
+      });
+    }
+    document.addEventListener('keydown', event => {
+      if (!event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]')) return;
+      event.preventDefault();
+      const aktuell = optionen.findIndex(option => option.value === seite.dataset.design);
+      const schritt = event.key === 'ArrowRight' ? 1 : -1;
+      waehlen(optionen[(aktuell + schritt + optionen.length) % optionen.length].value);
+    });
+    // Auch beim Zurückblättern aus dem Seiten-Cache die letzte Wahl übernehmen.
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      try {
+        const design = localStorage.getItem('anfa-design');
+        if (design && optionen.some(option => option.value === design)) zeigen(design);
+      } catch { /* Aktuelle Auswahl beibehalten. */ }
+    });
+  }
+</script>
+
+<style>
+  #design-knopf, #designwahl {
+    position: fixed; inset: auto max(.8rem, env(safe-area-inset-right)) max(.8rem, env(safe-area-inset-bottom)) auto;
+    margin: 0; color: var(--text); background: var(--grund); border: 1px solid currentColor;
+    box-shadow: 0 .3rem 1.3rem #19132924; font: 700 .88rem/1.35 var(--sans);
+  }
+  #design-knopf:not([hidden]), #designwahl button {
+    display: flex; align-items: center; gap: .65rem; min-height: 44px; cursor: pointer;
+  }
+  #design-knopf { padding: .5rem .85rem; z-index: 3; border-radius: 2rem; }
+  #designwahl {
+    display: none; bottom: calc(max(.8rem, env(safe-area-inset-bottom)) + 54px);
+    width: min(17rem, 92vw); max-height: calc(100dvh - 6rem); overflow: auto;
+    padding: .65rem; border-radius: 1.2rem;
+  }
+  #designwahl:popover-open { display: block; }
+  #designwahl strong, #designwahl small { display: block; padding: .55rem; }
+  #designwahl small { font-weight: 400; }
+  #designwahl button {
+    width: 100%; padding: .45rem .55rem; font: inherit; border-radius: .7rem;
+    color: inherit; background: transparent; border: 0;
+  }
+  #designwahl button:hover, #designwahl button[aria-pressed="true"], #design-knopf:hover { background: var(--papier); }
+  #designwahl button[aria-pressed="true"]::after { content: '✓'; margin-left: auto; }
+  button:focus-visible { outline: 3px solid currentColor; outline-offset: 1px; }
+  .probe { display: flex; }
+  .probe i {
+    width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--nacht);
+    box-shadow: 0 0 0 1px #0001;
+  }
+  .probe i + i { margin-left: -.3rem; }
+  .probe i:nth-child(2) { background: var(--teilnehmen); }
+  .probe i:last-child { background: var(--organisieren); }
+  @media (max-width: 700px) {
+    #design-knopf { padding: .45rem; }
+    #design-name { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+    #designwahl small { display: none; }
+  }
+  @media print { #design-knopf:not([hidden]), #designwahl:popover-open { display: none; } }
+</style>

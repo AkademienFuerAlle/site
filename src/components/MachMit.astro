@@ -1,12 +1,11 @@
 ---
-// "Mach mit" auf der Startseite: drei gefüllte Kacheln in den Farben der Themen
-// (Akademien türkis, Verein gelb, Organisieren orange). Die ganze Kachel ist der Link.
+// Die ganze Kachel ist der Link. Die Farben legt das gewählte Design fest.
 import { mitmachen } from '../lib/wege';
 
 const wege = [
-  { wort: 'teilnehmen', farbe: 'tuerkis', ziel: `${mitmachen}#teilnehmen`, text: 'Melde dich zu einer Akademie an und bring deinen eigenen Programmbeitrag mit.', link: 'So nimmst du teil' },
-  { wort: 'mitarbeiten', farbe: 'gelb', ziel: `${mitmachen}#mitarbeiten`, text: 'Arbeite in einem Themenkreis des Vereins mit, auch ohne Mitgliedschaft.', link: 'Themenkreise ansehen' },
-  { wort: 'organisieren', farbe: 'orange', ziel: `${mitmachen}#organisieren`, text: 'Mach mit deinem Orgateam eine eigene Akademie, mit dem Verein als Träger.', link: 'Eine Akademie organisieren' },
+  { wort: 'teilnehmen', ziel: `${mitmachen}#teilnehmen`, text: 'Melde dich zu einer Akademie an und bring deinen eigenen Programmbeitrag mit.', link: 'So nimmst du teil' },
+  { wort: 'mitarbeiten', ziel: `${mitmachen}#mitarbeiten`, text: 'Arbeite in einem Themenkreis des Vereins mit, auch ohne Mitgliedschaft.', link: 'Themenkreise ansehen' },
+  { wort: 'organisieren', ziel: `${mitmachen}#organisieren`, text: 'Mach mit deinem Orgateam eine eigene Akademie, mit dem Verein als Träger.', link: 'Eine Akademie organisieren' },
 ];
 ---
 <section id="mitmachen" class="band band-papier mm" aria-labelledby="mitmachentitel">
@@ -15,7 +14,7 @@ const wege = [
     <p class="mm-vorspann">Eine Akademie entsteht aus dem, was alle mitbringen. Such dir aus, wie du dabei sein willst.</p>
     <div class="drei mm-kacheln">
       {wege.map(w => (
-        <a class:list={['mm-kachel', `mm-kachel-${w.farbe}`]} href={w.ziel}>
+        <a class:list={['mm-kachel', `mm-kachel-${w.wort}`]} href={w.ziel}>
           <strong class="mm-titel">{w.wort}</strong>
           <span class="mm-text">{w.text}</span>
           <span class="textlink">{w.link}</span>

@@ -2,6 +2,8 @@
 import '@fontsource/open-sans/latin-400.css';
 import '@fontsource/open-sans/latin-700.css';
 import '../styles/site.css';
+import '../styles/designs.css';
+import Designwahl from './Designwahl.astro';
 import Logo from './Logo.astro';
 import { impressum, mitmachen, startseite, vereinsseite } from '../lib/wege';
 import Mail from './Mail.astro';
@@ -9,13 +11,21 @@ import Mail from './Mail.astro';
 interface Props { titel: string; beschreibung: string; }
 const { titel, beschreibung } = Astro.props;
 const aktuell = (weg: string) => Astro.url.pathname === weg ? 'page' : undefined;
+const designs = ['Original', 'Vertraut', 'Flieder', 'Waldlichtung', 'Sommerabend', 'Meeresbrise', 'Kornblume'];
+const standard = 'Vertraut';
 ---
 <!doctype html>
-<html lang="de">
+<html lang="de" data-design={standard}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <script define:vars={{ designs }}>
+      // Vor dem ersten Zeichnen anwenden, damit beim Seitenwechsel nichts aufblitzt.
+      try {
+        const wahl = localStorage.getItem('anfa-design');
+        if (designs.includes(wahl)) document.documentElement.dataset.design = wahl;
+      } catch { /* Ohne Browserspeicher gilt das Standarddesign. */ }
+    </script>
     <meta name="description" content={beschreibung} />
     <link rel="icon" href={`${startseite}favicon.svg`} type="image/svg+xml" />
     <title>{titel}</title>
@@ -51,5 +61,6 @@ const aktuell = (weg: string) => Astro.url.pathname === weg ? 'page' : undefined
         </div>
       </div>
     </footer>
+    <Designwahl designs={designs} standard={standard} />
   </body>
 </html>
