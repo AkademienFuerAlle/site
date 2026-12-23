@@ -1,7 +1,6 @@
 ---
 import Seite from '../components/Seite.astro';
 import Bogen from '../components/Bogen.astro';
-import Schwung from '../components/Schwung.astro';
 import OrgaAbschnitt from '../components/OrgaAbschnitt.astro';
 import { startseite, vereinsseite } from '../lib/wege';
 import Mail from '../components/Mail.astro';
@@ -20,13 +19,10 @@ const themenkreise = [
 ---
 <Seite titel="Mitmachen – Akademien für Alle e.V." beschreibung="Wie du an einer Akademie teilnimmst, im Verein mitarbeitest, eine eigene Akademie organisierst oder Mitglied wirst.">
   <section class="kopfbereich">
-    <div class="container text-und-form">
-      <div>
-        <h1>Mach mit</h1>
-        <p>Eine Akademie entsteht aus dem, was alle mitbringen. Das gilt für die Woche selbst und für alles, was sie möglich macht. Hier findest du die Wege hinein.</p>
-        <Mail class="textlink">Schreib uns</Mail>
-      </div>
-      <Schwung form="huegel" texte={['los|le|g|en']} />
+    <div class="container">
+      <h1>Mach mit</h1>
+      <p>Eine Akademie entsteht aus dem, was alle mitbringen. Das gilt für die Woche selbst und für alles, was sie möglich macht. Hier findest du die Wege hinein.</p>
+      <Mail class="textlink">Schreib uns</Mail>
     </div>
   </section>
 
@@ -58,14 +54,11 @@ const themenkreise = [
   </section>
 
   <section id="mitglied" class="band band-papier thema-verein" aria-labelledby="mitglied-titel">
-    <div class="container text-und-form">
-      <div>
-        <h2 id="mitglied-titel">Mitglied werden</h2>
-        <p>Mitglied werden kann jede volljährige Person. Als Mitglied stimmst du in der Mitgliederversammlung über die Richtung des Vereins ab und kannst in den Vorstand gewählt werden. Für die Teilnahme an einer Akademie brauchst du keine Mitgliedschaft.</p>
-        <p>Schick dem Vorstand eine kurze E-Mail mit deinem Namen, deiner Postanschrift und dem Wunsch, Mitglied zu werden. Der Vorstand entscheidet über die Aufnahme und meldet sich bei dir. Der Mitgliedsbeitrag beträgt 10 Euro im Jahr.</p>
-        <Mail class="textlink" betreff="Mitgliedsantrag">Mitgliedschaft beantragen</Mail>
-      </div>
-      <Schwung form="linse" texte={['mitreden &', 'mitentscheiden']} />
+    <div class="container">
+      <h2 id="mitglied-titel">Mitglied werden</h2>
+      <p>Mitglied werden kann jede volljährige Person. Als Mitglied stimmst du in der Mitgliederversammlung über die Richtung des Vereins ab und kannst in den Vorstand gewählt werden. Für die Teilnahme an einer Akademie brauchst du keine Mitgliedschaft.</p>
+          <p>Schick dem Vorstand eine kurze E-Mail mit deinem Namen, deiner Postanschrift und dem Wunsch, Mitglied zu werden. Der Vorstand entscheidet über die Aufnahme und meldet sich bei dir. Der Mitgliedsbeitrag beträgt 10 Euro im Jahr.</p>
+          <Mail class="textlink" betreff="Mitgliedsantrag">Mitgliedschaft beantragen</Mail>
     </div>
   </section>
 
