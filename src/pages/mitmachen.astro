@@ -1,11 +1,9 @@
 ---
 import Seite from '../components/Seite.astro';
-import Kreise from '../components/Kreise.astro';
 import Bogen from '../components/Bogen.astro';
 import OrgaAbschnitt from '../components/OrgaAbschnitt.astro';
-import { startseite } from '../lib/wege';
+import { startseite, vereinsseite } from '../lib/wege';
 import Mail from '../components/Mail.astro';
-
 
 const themenkreise = [
   ['Kinder auf Akademien', 'Wie Eltern mit ihren Kindern dabei sein können.'],
@@ -21,13 +19,10 @@ const themenkreise = [
 ---
 <Seite titel="Mitmachen – Akademien für Alle e.V." beschreibung="Wie du an einer Akademie teilnimmst, im Verein mitarbeitest, eine eigene Akademie organisierst oder Mitglied wirst.">
   <section class="kopfbereich">
-    <div class="container kopfbereich-raster">
-      <div>
-        <h1>Mach mit</h1>
-        <p>Eine Akademie entsteht aus dem, was alle mitbringen. Das gilt für die Woche selbst und für alles, was sie möglich macht. Hier findest du die Wege hinein.</p>
-        <Mail class="textlink">Schreib uns</Mail>
-      </div>
-      <Kreise />
+    <div class="container">
+      <h1>Mach mit</h1>
+      <p>Eine Akademie entsteht aus dem, was alle mitbringen. Das gilt für die Woche selbst und für alles, was sie möglich macht. Hier findest du die Wege hinein.</p>
+      <Mail class="textlink">Schreib uns</Mail>
     </div>
   </section>
 
@@ -36,7 +31,7 @@ const themenkreise = [
     <div class="container seitlich">
       <Bogen text="teilnehmen" form="kreis" groesse={58} class="bogen-gross bogen-tuerkis" />
       <div>
-        <h2 id="teilnehmen-titel">Teilnehmen</h2>
+        <h2 id="teilnehmen-titel" class="nur-vorlesen">Teilnehmen</h2>
         <p>Jede Akademie hat ihr eigenes Anmeldeportal. Dort meldest du dich an und schlägst einen eigenen Programmbeitrag vor: einen Workshop, einen Abendvortrag oder eine Exkursion. Aus diesen Vorschlägen stellt das Orgateam das Programm der Woche zusammen.</p>
           <p>Ein typischer Tag beginnt mit dem gemeinsamen Frühstück. Vormittags laufen die Workshops, der Nachmittag bleibt oft frei für Spaziergänge, Gespräche und spontane Angebote. Nach dem Abendessen kommen alle im Plenum zusammen, danach gibt es Vorträge, Tanz, Spiele oder einfach Zeit miteinander.</p>
           <p>Unterkunft und Vollverpflegung sind im Teilnahmebeitrag enthalten. Ob Kinder mitkommen können und was die Woche kostet, steht beim jeweiligen Format.</p>
@@ -46,8 +41,7 @@ const themenkreise = [
   </section>
 
   <!-- Im Verein bilden Mitarbeiten und Mitglied werden einen Block. -->
-  <section id="mitarbeiten" class="band band-papier mit-glut thema-verein" aria-labelledby="mitarbeiten-titel">
-    <span class="vollkreis" style="--g:24rem;right:-9rem;top:-8rem" aria-hidden="true"></span>
+  <section id="mitarbeiten" class="band band-papier thema-verein" aria-labelledby="mitarbeiten-titel">
     <div class="container">
       <h2 id="mitarbeiten-titel">Im Verein mitarbeiten</h2>
       <p>Der Verein arbeitet ehrenamtlich in kleinen Themenkreisen. In jedem Kreis kümmern sich ein paar Menschen um ein Thema und treffen sich so oft, wie es die Aufgabe braucht. Du kannst in einen Kreis hineinschnuppern, ohne dich gleich festzulegen.</p>
@@ -59,9 +53,8 @@ const themenkreise = [
     </div>
   </section>
 
-  <section id="mitglied" class="band band-papier mit-glut thema-verein" aria-labelledby="mitglied-titel">
-    <span class="vollkreis" style="--g:20rem;left:-8rem;bottom:-9rem" aria-hidden="true"></span>
-    <div class="container schmal">
+  <section id="mitglied" class="band band-papier thema-verein" aria-labelledby="mitglied-titel">
+    <div class="container">
       <h2 id="mitglied-titel">Mitglied werden</h2>
       <p>Mitglied werden kann jede volljährige Person. Als Mitglied stimmst du in der Mitgliederversammlung über die Richtung des Vereins ab und kannst in den Vorstand gewählt werden. Für die Teilnahme an einer Akademie brauchst du keine Mitgliedschaft.</p>
           <p>Schick dem Vorstand eine kurze E-Mail mit deinem Namen, deiner Postanschrift und dem Wunsch, Mitglied zu werden. Der Vorstand entscheidet über die Aufnahme und meldet sich bei dir. Der Mitgliedsbeitrag beträgt 10 Euro im Jahr.</p>
@@ -69,6 +62,11 @@ const themenkreise = [
     </div>
   </section>
 
-  <!-- Thema Organisieren: derselbe Abschnitt wie auf der Vereinsseite -->
-  <OrgaAbschnitt id="organisieren" titel="Eine Akademie organisieren" titelId="organisieren-titel" />
+  <!-- Thema Organisieren: was auf ein Orgateam zukommt. Was der Verein beiträgt, steht auf der Vereinsseite. -->
+  <OrgaAbschnitt id="organisieren" titel="Eine Akademie organisieren" titelId="organisieren-titel">
+    <p>Als Orgateam entscheidet ihr, was für eine Woche das wird: welches Format, welches Haus, wie das Programm entsteht und welche Stimmung die Tage prägt. Ihr könnt eine bestehende Akademie weiterführen oder etwas Neues ausprobieren.</p>
+    <p>Meist sind fünf bis zehn Leute dabei. Jede Person kümmert sich um einen Bereich, der ihr liegt, zum Beispiel Programm, Anmeldung, Kommunikation, Events, Material oder Finanzen. Vieles geht auch zu zweit, und vor Ort packen die Teilnehmenden mit an.</p>
+    <p>Los geht es knapp ein Jahr vorher. In ruhigen Phasen braucht ein Bereich weniger als eine Stunde pro Woche, in intensiven bis zu fünf. Wenn ihr das zum ersten Mal macht, begleitet euch eine erfahrene Pat:in. Verträge, Versicherung und Zahlungen laufen über den Verein. <a href={`${vereinsseite}#unterstuetzung`}>So unterstützen wir Orgateams</a></p>
+    <Mail class="textlink" betreff="Idee für eine Akademie">Idee vorstellen</Mail>
+  </OrgaAbschnitt>
 </Seite>

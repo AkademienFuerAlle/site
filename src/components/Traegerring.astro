@@ -6,13 +6,13 @@
 interface Props { id?: string; scheibe?: boolean; }
 const { id: ringId = 'traegerring', scheibe = false } = Astro.props;
 const M = 240;           // Mittelpunkt in der viewBox 0 0 480 480
-const R = 140;            // Radius des fertigen Kreises
+const R = 150;            // Radius des fertigen Kreises
 const DREHUNG = 200;      // so viele Grad läuft die Spirale um den Kreis
-const SPANNE = 95;        // Bogen je Wort, dazwischen 25° Luft
-const LUECKE = 25;
+const SPANNE = 104;       // Bogen je Wort, dazwischen 16° Luft
+const LUECKE = 16;
 // Abstand vom Kreis: in der Lücke ein sanfter S-Bogen nach außen (damit die Nachbarn frei bleiben),
 // danach eine gleichmäßig weiter werdende Spirale.
-const HUB = 24, STEIGUNG = 0.45;
+const HUB = 46, STEIGUNG = 0.45;
 const abstandVomKreis = (phi: number) =>
   HUB * (1 - Math.cos(Math.PI * Math.min(phi, 2 * LUECKE) / (2 * LUECKE))) / 2 + STEIGUNG * phi;
 const grad = Math.PI / 180;
@@ -39,10 +39,10 @@ const woerter = [
 });
 ---
 <svg class="traegerring" viewBox="0 0 480 480" aria-hidden="true">
-  {scheibe && <circle class="tr-scheibe" cx={M} cy={M} r={R + 30} />}
+  {scheibe && <circle class="tr-scheibe" cx={M} cy={M} r={R - 20} />}
   {woerter.map(w => <path id={w.id} d={w.d} fill="none" />)}
   {woerter.map(w => (
-    <text font-size="20" text-anchor="middle" style={`letter-spacing:${w.abstand}em`}>
+    <text font-size="28" text-anchor="middle" style={`letter-spacing:${w.abstand}em`}>
       <textPath href={`#${w.id}`} startOffset={w.ruhe.toFixed(1)} data-ruhe={w.ruhe} data-gesamt={w.gesamt}>{w.text}</textPath>
     </text>
   ))}
