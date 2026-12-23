@@ -15,12 +15,22 @@ const werte = [
   ['Spaß', 'spirale', ['spaßspaßspaß|spaßspaß|spaßspaß|spaß|spaß|spaß'], 'Albernheit und kleine Abenteuer gehören dazu.'],
   ['Raus aus dem Alltag', 'huegel', ['raus|ko|m|men'], 'Eine Akademie bietet Momente der Ruhe und Momente voller Energie.'],
 ] as const;
+
+const werdegang = [
+  ['Februar 2026', 'Wir gründen den Verein.'],
+  ['April 2026', 'Der Verein steht im Vereinsregister.'],
+  ['Juli 2026', 'Der Verein ist als gemeinnützig anerkannt.'],
+  ['August 2026', 'Die Akademie für Alle ist die erste Akademie in unserer Trägerschaft.'],
+];
 ---
 <Seite titel="Über den Verein – Akademien für Alle e.V." beschreibung="Wie der ehrenamtliche Verein Akademien möglich macht und welche Unterstützung Organisationsteams bekommen.">
   <section class="kopfbereich">
-    <div class="container">
-      <h1>Über den Verein</h1>
-      <p>Wir sind Akademien für Alle e.V. Uns verbindet die Erfahrung, wie viel in einer Woche passieren kann, wenn Menschen ihre Neugier und ihre Ideen miteinander teilen.</p>
+    <div class="container text-und-form">
+      <div>
+        <h1>Über den Verein</h1>
+        <p>Wir sind Akademien für Alle e.V. Uns verbindet die Erfahrung, wie viel in einer Woche passieren kann, wenn Menschen ihre Neugier und ihre Ideen miteinander teilen.</p>
+      </div>
+      <Schwung form="welle" texte={['neugier & ideen']} />
     </div>
   </section>
 
@@ -56,17 +66,26 @@ const werte = [
   </OrgaAbschnitt>
 
   <section class="band band-papier thema-verein" aria-labelledby="woher-titel">
-    <div class="container">
-      <h2 id="woher-titel">Woher wir kommen</h2>
-      <p>Viele von uns haben Akademien zuerst als Teilnehmende erlebt, etwa bei Sommer- und Alumniakademien der Studienstiftung. Wer solche Wochen organisiert, steckt aber viel Kraft in Verträge, Versicherungen und Geld. Dieser Aufwand bleibt bei jeder Akademie gleich, und jedes Team fängt damit von vorn an.</p>
-        <p>Deshalb haben wir im Februar 2026 Akademien für Alle e.V. gegründet. Seit April 2026 steht der Verein im Vereinsregister, seit Juli 2026 ist er als gemeinnützig anerkannt. Die erste Akademie in unserer Trägerschaft war die Akademie für Alle im August 2026.</p>
+    <div class="container text-und-form">
+      <div>
+        <h2 id="woher-titel">Woher wir kommen</h2>
+        <p>Viele von uns haben Akademien zuerst als Teilnehmende erlebt, etwa bei Sommer- und Alumniakademien der Studienstiftung. Wer solche Wochen organisiert, steckt aber viel Kraft in Verträge, Versicherungen und Geld. Dieser Aufwand bleibt bei jeder Akademie gleich, und jedes Team fängt damit von vorn an.</p>
+        <p>Deshalb haben wir Akademien für Alle e.V. gegründet. Der Verein übernimmt diese Aufgaben und gibt weiter, was frühere Teams gelernt haben.</p>
+      </div>
+      <ol class="werdegang">
+        {werdegang.map(([wann, was]) => <li><strong>{wann}</strong><span>{was}</span></li>)}
+      </ol>
     </div>
   </section>
 
   <section class="band band-papier thema-verein" aria-labelledby="wer-titel">
-    <div class="container">
-      <h2 id="wer-titel">Wer mitmachen kann</h2>
-      <p>Unser Verein lebt von ehrenamtlichem Engagement und steht allen offen, die sich einbringen möchten. Du kannst in einem Themenkreis mitarbeiten, eine eigene Akademie organisieren oder Mitglied werden. Für die einzelnen Akademien findest du die Zielgruppe direkt beim jeweiligen Format.</p><a class="textlink" href={mitmachen}>So machst du mit</a>
+    <div class="container text-und-form">
+      <div>
+        <h2 id="wer-titel">Wer mitmachen kann</h2>
+        <p>Unser Verein lebt von ehrenamtlichem Engagement und steht allen offen, die sich einbringen möchten. Du kannst in einem Themenkreis mitarbeiten, eine eigene Akademie organisieren oder Mitglied werden. Für die einzelnen Akademien findest du die Zielgruppe direkt beim jeweiligen Format.</p>
+        <a class="textlink" href={mitmachen}>So machst du mit</a>
+      </div>
+      <Schwung form="parallel" texte={['offen für', 'alle']} />
     </div>
   </section>
 </Seite>
