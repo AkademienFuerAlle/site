@@ -5,7 +5,6 @@
   --violett-tief: #6458d2;
   --text: var(--nacht);
   --linie: var(--schriftzug);
-  --glut: var(--teilnehmen);
   --akademien-text: var(--text);
   --akademien-info: var(--gedaempft);
   --akademien-titel: var(--betonung);
@@ -14,78 +13,66 @@
 /* Branding-Entwurf vom Dezember 2026 als Vergleich. */
 [data-design="Original"] {
   --grund: #fff; --nacht: #210d41; --betonung: #3d0078; --gedaempft: #6b5f85;
-  --schriftzug: var(--tuerkis); --glut: #2de8b4; --ringtext: var(--betonung);
+  --schriftzug: var(--tuerkis); --ringtext: var(--betonung);
   --akademien: var(--nacht); --akademien-text: #fff; --akademien-titel: var(--tuerkis);
   --akademien-info: #b1a1ed; --bisher: #d9d3f3; --fuss-akzent: #b1a1ed;
-  --papier: #f5f2ff; --kreis: #fbf49b; --orga: #fff1e4;
+  --papier: #f5f2ff; --orga: #fff1e4;
   --teilnehmen: var(--tuerkis); --mitarbeiten: var(--gelb); --organisieren: #ff9a2e;
   --tuerkis: #75e6da; --lila: #bf8fff; --gelb: #f8e600; --pink: #ff6fae; --blau: #4a7dff;
 }
 
 [data-design="Vertraut"] {
   --grund: #fffaf1; --nacht: #322042; --betonung: #533269; --gedaempft: #665370;
-  --schriftzug: #08766f; --ringe: #785487;
-  --schein: radial-gradient(ellipse at 60% 48%, #ffdda5, #ffebcf 38%, transparent 68%);
+  --schriftzug: #08766f;
   --akademien: #49345e; --akademien-text: #fffbf6; --akademien-titel: #97edda;
   --akademien-info: #e4d4f4; --fuss-akzent: #e4d4f4;
-  --papier: #f4edf8; --kreis: #ffe4a0; --orga: #ffebdd;
+  --papier: #f4edf8; --orga: #ffebdd;
   --teilnehmen: #95dfce; --mitarbeiten: #f8dc89; --organisieren: #ffb38b;
   --tuerkis: #32b6aa; --lila: #b28bdc; --gelb: #edb42f; --pink: #ec7597; --blau: #659fef;
 }
 
 [data-design="Flieder"] {
   --grund: #fffbff; --nacht: #40294f; --betonung: #683d82; --gedaempft: #654d6e;
-  --schriftzug: #824e9b; --ringe: #ab7fbf;
-  --schein: radial-gradient(circle at 34% 39%, #f7cbdbaa, transparent 47%),
-    radial-gradient(circle at 66% 63%, #c7b1ee99, transparent 50%);
+  --schriftzug: #824e9b;
   --akademien: linear-gradient(115deg, #f8e5f1, #e6ddfa); --fuss-akzent: #f2cbe6;
-  --papier: #fff1f4; --kreis: #f8d7e5; --orga: #f3edff;
+  --papier: #fff1f4; --orga: #f3edff;
   --teilnehmen: #d2bbef; --mitarbeiten: #f8c5db; --organisieren: #ffccac;
-  --ecken: 2.6rem; --schatten: 0 .6rem 1.4rem #54337012;
   --tuerkis: #249c94; --lila: #945fc7; --gelb: #d89628; --pink: #d24a87; --blau: #5479cd;
 }
 
 [data-design="Waldlichtung"] {
   --grund: #faf8ea; --nacht: #193e31; --betonung: #27563d; --gedaempft: #435c4b;
-  --schriftzug: #316447; --ringe: #788741;
-  --schein: radial-gradient(ellipse at 40% 40%, #ffe6a1, #dce8b9 42%, transparent 68%);
+  --schriftzug: #316447;
   --akademien: radial-gradient(ellipse at top left, #e3edcc, #d1e4d4); --fuss-akzent: #ffdf95;
-  --papier: #f5efd8; --kreis: #f9db8d; --orga: #f6e5cb;
+  --papier: #f5efd8; --orga: #f6e5cb;
   --teilnehmen: #aacbaa; --mitarbeiten: #f0d477; --organisieren: #ebad82;
-  --ecken: 2.4rem .8rem;
   --tuerkis: #148674; --lila: #9062a8; --gelb: #ce9119; --pink: #c45070; --blau: #417baf;
 }
 
 [data-design="Sommerabend"] {
   --grund: #fff4e3; --nacht: #502233; --betonung: #802c41; --gedaempft: #72424b;
-  --schriftzug: #9f3543; --ringe: #ca6037;
-  --schein: linear-gradient(160deg, #ffda7e 15%, #ffb685 75%);
+  --schriftzug: #9f3543;
   --akademien: linear-gradient(130deg, #8b3245, #6b2942); --akademien-text: #fffbf1;
   --akademien-titel: #ffe09f; --akademien-info: #ffded0; --fuss-akzent: #ffbe98;
-  --papier: #ffe4c7; --kreis: #ffc989; --orga: #ffdcce;
+  --papier: #ffe4c7; --orga: #ffdcce;
   --teilnehmen: #ffac87; --mitarbeiten: #ffd26b; --organisieren: #f7929e;
-  --ecken: .8rem; --schatten: 0 .35rem 0 #802c4126;
   --tuerkis: #51c7ba; --lila: #c296db; --gelb: #ffbe32; --pink: #ff87aa; --blau: #75aff3;
 }
 
 [data-design="Meeresbrise"] {
   --grund: #f5fcfa; --nacht: #103c47; --betonung: #115661; --gedaempft: #385968;
-  --schriftzug: #08676f; --ringe: #248b94;
-  --schein: radial-gradient(ellipse at 60% 65%, #9de3d5, transparent 66%);
+  --schriftzug: #08676f;
   --akademien: linear-gradient(160deg, #cceee6, #d9ecf8); --fuss-akzent: #8ce2d2;
-  --papier: #e9f4f3; --kreis: #ffd4be; --orga: #fff0e3;
+  --papier: #e9f4f3; --orga: #fff0e3;
   --teilnehmen: #82dbcc; --mitarbeiten: #a7d3ed; --organisieren: #ffa78c;
-  --ecken: .65rem 2.6rem;
   --tuerkis: #008477; --lila: #8660c1; --gelb: #d38c0e; --pink: #d8547c; --blau: #3576c7;
 }
 
 [data-design="Kornblume"] {
   --grund: #fffdf5; --nacht: #1d3056; --betonung: #2b4896; --gedaempft: #495778;
-  --schriftzug: #354fa7; --ringe: #6083cf;
-  --schein: radial-gradient(circle, #ffeb9e 49%, transparent 49.3%);
+  --schriftzug: #354fa7;
   --akademien: #e5ecff; --fuss-akzent: #ffe492;
-  --papier: #f1edfc; --kreis: #fff0a7; --orga: #fff3cc;
+  --papier: #f1edfc; --orga: #fff3cc;
   --teilnehmen: #a7c3ff; --mitarbeiten: #ffe280; --organisieren: #d6bef6;
-  --ecken: 1.2rem; --schatten: inset 0 0 0 2px var(--nacht);
   --tuerkis: #1c9089; --lila: #9561c8; --gelb: #e9a324; --pink: #d75082; --blau: #396ad6;
 }

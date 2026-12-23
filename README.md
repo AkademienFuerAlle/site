@@ -72,8 +72,8 @@ just preview
 | Datum, Ort, tatsächlicher Veranstalter, Quelle und Hinweise einer Ausgabe | `src/content/termine/<format>-<jahr>.json` |
 | Regeln für die Daten | `src/content.config.ts` |
 | Einführung und Vereinsgeschichte | `src/pages/index.astro` und `src/pages/verein.astro` |
-| Teilnehmen, Mitarbeit, Themenkreise und Mitgliedschaft | `src/pages/mitmachen.astro` |
-| Unterstützung für Orgateams, erscheint auf der Mitmachen- und der Vereinsseite | `src/components/Traegerschaft.astro` |
+| Teilnehmen, Mitarbeit, Themenkreise, Mitgliedschaft und Akademie organisieren | `src/pages/mitmachen.astro` |
+| Unterstützung für Orgateams auf der Vereinsseite | `src/components/Traegerschaft.astro` |
 
 Lokale Arbeitsunterlagen wie das Soul Document liegen im gitignorierten Ordner `references/`. Zum Bauen der Website reichen die Dateien aus dem Repository.
 
@@ -85,7 +85,7 @@ Lokale Arbeitsunterlagen wie das Soul Document liegen im gitignorierten Ordner `
 
 **Gestaltung.** Über die Farbkreise unten rechts oder mit `Alt + Umschalt + ← / →` lassen sich auf jeder Seite sieben Designs vergleichen. „Vertraut“ ist voreingestellt. „Original“ zeigt den bisherigen Farbentwurf. Die Auswahl bleibt im lokalen Browserspeicher unter `anfa-design` erhalten. Ohne JavaScript erscheint die Seite in „Vertraut“ ohne Umschalter.
 
-Die Farbpaletten und Dekorationen stehen in `src/styles/designs.css`, die gemeinsamen Regeln und die Schrift (Open Sans) in `src/styles/site.css`. Die Namen und die Vorauswahl legt `src/components/Seite.astro` fest. Den Umschalter enthält `src/components/Designwahl.astro`. Das Logo liegt als Vektor in `public/logo.svg` und übernimmt die Textfarbe seiner Umgebung. Gebogene Schrift erzeugt `src/components/Bogen.astro`.
+Die Farbpaletten stehen in `src/styles/designs.css`, die gemeinsamen Regeln und die Schrift (Open Sans) in `src/styles/site.css`. Die Namen und die Vorauswahl legt `src/components/Seite.astro` fest. Den Umschalter enthält `src/components/Designwahl.astro`. Das Logo liegt als Vektor in `public/logo.svg` und übernimmt die Textfarbe seiner Umgebung. Gebogene Schrift erzeugt `src/components/Bogen.astro`.
 
 Änderungen an Inhalten benötigen keine Änderung an den Seitenvorlagen. Prüfe jede Änderung mit `just check` und `just build`. Öffne einen Pull Request zur redaktionellen Freigabe. Hinweise und Korrekturen erreichen die Redaktion über die bestehenden Kanäle.
 

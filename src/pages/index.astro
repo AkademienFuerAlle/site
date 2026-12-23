@@ -1,7 +1,6 @@
 ---
 import Seite from '../components/Seite.astro';
 import Logo from '../components/Logo.astro';
-import Ringe from '../components/Ringe.astro';
 import Bogen from '../components/Bogen.astro';
 import MachMit from '../components/MachMit.astro';
 import { kalender, zeitraum } from '../lib/kalender';
@@ -13,7 +12,6 @@ const { termine, vergangene, formate } = await kalender();
   <section class="start" aria-labelledby="titel">
     <div class="container start-raster">
       <div class="start-bild">
-        <Ringe class="start-ringe" />
         <Logo class="start-logo" />
         <h1 id="titel">Voneinander Füreinander</h1>
       </div>
@@ -24,8 +22,7 @@ const { termine, vergangene, formate } = await kalender();
     </div>
   </section>
 
-  <section id="termine" class="band mit-glut" aria-labelledby="termintitel">
-    <span class="glut glut-minze" style="--g:44rem;--o:.45;right:-16rem;bottom:-22rem" aria-hidden="true"></span>
+  <section id="termine" class="band" aria-labelledby="termintitel">
     <div class="container">
       <h2 id="termintitel">Kommende Termine</h2>
       <p class="vorspann">Hier findest du Akademien unseres Vereins und anderer Veranstalter.</p>

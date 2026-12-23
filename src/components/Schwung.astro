@@ -22,8 +22,8 @@ const formen = {
   winkel: { box: '0 0 300 165', zeilen: [{ pfad: 'M 20 60 L 185 60 A 60 60 0 0 1 245 120 L 245 220', groesse: 38, start: '0%', anker: 'start' }] },
   // zwei Bögen, die sich zu einer Linse schließen ("unterschiedliche / Perspektiven")
   linse: { box: '0 0 300 175', zeilen: [
-    { pfad: 'M 35 112 A 118 118 0 0 1 265 112', groesse: 25 },
-    { pfad: 'M 45 100 A 135 135 0 0 0 255 100', groesse: 36 },
+    { pfad: 'M 35 112 A 118 118 0 0 1 265 112', groesse: 30 },
+    { pfad: 'M 45 100 A 135 135 0 0 0 255 100', groesse: 30 },
   ] },
   // gerade, weit gesperrt ("H o r i z o n t")
   gesperrt: { box: '0 0 300 115', zeilen: [
@@ -40,7 +40,7 @@ const formen = {
     { pfad: 'M 105 140 A 45 45 0 0 1 195 140 A 63 63 0 0 1 69 140 A 81 81 0 0 1 231 140 A 99 99 0 0 1 33 140 A 117 117 0 0 1 267 140', groesse: 28, start: '1%', anker: 'start', abstand: [0, .12, .3, .6, 1, 1.4] },
   ] },
   // steigender Schwung, der nach oben ausläuft ("Ra us k o m m e n")
-  huegel: { box: '0 0 300 165', zeilen: [{ pfad: 'M 15 150 A 210 210 0 0 0 285 18', groesse: 36, abstand: [0, .2, .5] }] },
+  huegel: { box: '0 0 300 165', zeilen: [{ pfad: 'M 15 150 A 210 210 0 0 0 285 18', groesse: 36, abstand: [0, .2, .4, .5] }] },
   // liegende S-Welle
   welle: { box: '0 0 300 125', zeilen: [{ pfad: 'M 5 90 C 60 35, 110 30, 150 62 S 240 95, 295 40', groesse: 38, abstand: [.04] }] },
   // enge Kuppel
