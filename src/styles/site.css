@@ -100,18 +100,6 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .kopfbereich { padding-block: clamp(2rem, 5vw, 4rem); overflow: hidden; }
 .kopfbereich p { font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
 
-/* Text links, gebogene Schrift oder Zeitleiste rechts */
-.text-und-form { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-.text-und-form > .schwung { color: var(--schriftzug); }
-
-/* Vereinsgeschichte: jede Station rückt ein Stück weiter ein */
-.werdegang { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.3rem; }
-.werdegang strong, .werdegang span { display: block; }
-.werdegang strong { font-size: 1.5rem; line-height: 1.2; color: var(--betonung); }
-.werdegang li:nth-child(2) { margin-left: 1.5rem; }
-.werdegang li:nth-child(3) { margin-left: 3rem; }
-.werdegang li:nth-child(4) { margin-left: 4.5rem; }
-
 .werte { list-style: none; padding: 0; margin: 2rem 0 2.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3rem; text-align: center; }
 .werte .bogen { width: 80%; margin: 0 auto .6rem; }
 .werte h3 { font-size: 1.05rem; margin-bottom: .4rem; }
@@ -139,8 +127,6 @@ p { margin: 0 0 1em; max-width: 62ch; }
 }
 @media (max-width: 700px) {
   .kopf-leiste { flex-direction: column; align-items: flex-start; padding-block: 1rem; gap: .8rem; }
-  .text-und-form { grid-template-columns: 1fr; }
-  .text-und-form > .schwung { width: min(260px, 80%); }
   .start-raster, .seitlich, .formate, .drei, .fuss-raster { grid-template-columns: 1fr; }
   .start-bild { width: min(420px, 100%); margin-inline: auto; }
   .bogen-gross { width: min(260px, 80%); margin: 0; }
