@@ -89,7 +89,7 @@ Die Farbpaletten stehen in `src/styles/designs.css`, die gemeinsamen Regeln und 
 
 Änderungen an Inhalten benötigen keine Änderung an den Seitenvorlagen. Prüfe jede Änderung mit `just check` und `just build`. Öffne einen Pull Request zur redaktionellen Freigabe. Hinweise und Korrekturen erreichen die Redaktion über die bestehenden Kanäle.
 
-Die ersten Einträge beruhen auf den öffentlichen Veranstaltungstexten und Ausgabekonfigurationen aus Portal Danach sowie den Vereinsankündigungen zur Sportakademie und zur Verschiebung der Märft. Portalinhalte werden redaktionell übernommen. Aktuelle Mitteilungen des Vereins können ältere Portalangaben ersetzen.
+Die ersten Einträge beruhen auf den öffentlichen Veranstaltungstexten und Ausgabekonfigurationen aus Portal Danach sowie den Vereinsankündigungen zur Akademie in Bewegung (vorher Sportakademie für Alle) und zur Verschiebung der Märft. Portalinhalte werden redaktionell übernommen. Aktuelle Mitteilungen des Vereins können ältere Portalangaben ersetzen.
 
 ## Veröffentlichung
 
